@@ -478,7 +478,7 @@ export function RegisterPanel({
             type="button"
             onClick={onRegister}
             disabled={pending}
-            className="btn btn-primary nudge group/cta mt-5 w-full !min-h-12 disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn btn-gold nudge group/cta mt-5 w-full !min-h-12 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? "Processing…" : "Register now"}
             {!pending && (

@@ -48,7 +48,7 @@ export function InstitutionHero({ onPartner }: { onPartner: () => void }) {
         </motion.h1>
 
         <motion.div {...rise(0.15)} className="mt-6 xl:mt-8">
-          <Button onClick={onPartner}>
+          <Button onClick={onPartner} variant="gold">
             Partner With Us
             <ArrowRight size={18} aria-hidden="true" />
           </Button>

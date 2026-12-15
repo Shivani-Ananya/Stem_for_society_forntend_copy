@@ -69,6 +69,7 @@ export function BrandPanel({ title = 'Start Your Journey', text = 'Explore, inno
 
         <div className="mt-auto grid gap-3 pt-8">
           <p className="t-display text-white">{title}</p>
+          <span aria-hidden="true" className="block h-1 w-16 rounded-full bg-gold" />
           <p className="t-lead hidden max-w-sm text-white/90 sm:block">{text}</p>
         </div>
       </div>

@@ -41,7 +41,7 @@ const legal = [
   { label: 'Refund Policy', href: '/refund-policy' },
 ]
 
-const heading = 't-label mb-4 uppercase tracking-wide !text-white'
+const heading = 't-label mb-4 uppercase tracking-wide !text-gold'
 // py-2 gives each link a tap target of about 40px; the list gap shrinks to match.
 const link = 't-body inline-block py-2 text-white/80 transition-colors duration-200 hover:text-white'
 

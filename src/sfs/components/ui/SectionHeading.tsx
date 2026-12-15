@@ -19,6 +19,7 @@ export function SectionHeading({ title, description, id, align = 'left', tone = 
         <h2 id={id} className={`t-title ${dark ? '!text-white' : ''}`}>
           {title}
         </h2>
+        <span aria-hidden="true" className={`mt-4 block h-1 w-14 rounded-full bg-gold ${align === 'center' ? 'mx-auto' : ''}`} />
       </Reveal>
       {description && (
         <Reveal delay={0.08}>

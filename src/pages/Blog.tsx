@@ -195,7 +195,7 @@ const Blog = () => {
         <div className="container-x grid gap-10">
           <Reveal className="card flex flex-col items-center gap-4 p-8 text-center sm:flex-row sm:justify-between sm:text-left">
             <p className="t-body font-medium text-deep">Getting your article published typically takes about a day to get verified</p>
-            <Link to="/blog-article" className="btn btn-primary shrink-0">
+            <Link to="/blog-article" className="btn btn-gold shrink-0">
               CREATE ARTICLE
             </Link>
           </Reveal>

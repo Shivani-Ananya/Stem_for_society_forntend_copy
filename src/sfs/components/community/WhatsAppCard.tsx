@@ -29,7 +29,7 @@ export function WhatsAppCard() {
               href={community.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary group"
+              className="btn btn-gold group"
             >
               <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
               Join WhatsApp Community

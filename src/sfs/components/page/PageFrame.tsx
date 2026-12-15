@@ -83,6 +83,8 @@ export function PageHero({ title, description, kicker, actions, image, backgroun
           <motion.h1 id={id} {...rise(0.05)} className={`${compact ? 't-title' : 't-display'} !text-white`}>
             {title}
           </motion.h1>
+          {/* Gold underline, the same mark as the home hero. */}
+          <motion.span {...rise(0.1)} aria-hidden="true" className={`block h-1 w-16 rounded-full bg-gold ${compact ? 'mt-4' : 'mt-5'}`} />
           {description && (
             <motion.div {...rise(0.15)} className={compact ? 't-body mt-4 max-w-4xl text-white/85' : 't-lead mt-6 max-w-2xl'}>
               {description}

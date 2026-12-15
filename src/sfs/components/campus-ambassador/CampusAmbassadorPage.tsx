@@ -25,7 +25,7 @@ export function CampusAmbassadorPage() {
               community.
             </p>
             <div className="mt-8">
-              <Button href={apply}>
+              <Button href={apply} variant="gold">
                 Apply Now
                 <ArrowRight size={18} aria-hidden="true" />
               </Button>

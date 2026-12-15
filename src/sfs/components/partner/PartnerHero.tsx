@@ -53,7 +53,7 @@ export function PartnerHero() {
             {partnerHero.description}
           </motion.p>
           <motion.div {...rise(0.16)} className="mt-9 flex flex-wrap items-center gap-4">
-            <a href="#register" onClick={(e) => (e.preventDefault(), scrollToId('register'))} className="btn btn-primary nudge !h-12 !rounded-full !px-7">
+            <a href="#register" onClick={(e) => (e.preventDefault(), scrollToId('register'))} className="btn btn-gold nudge !h-12 !rounded-full !px-7">
               Register Your Organisation
               <ArrowRight size={18} aria-hidden="true" />
             </a>

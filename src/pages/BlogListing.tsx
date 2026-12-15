@@ -105,7 +105,7 @@ const BlogListing: React.FC = () => {
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
               <p className="t-small text-ink/60 sm:max-w-[16rem] sm:text-right">Getting your article published typically takes about a day to get verified</p>
-              <Link to={"/blogs/new"} className="btn btn-primary shrink-0">
+              <Link to={"/blogs/new"} className="btn btn-gold shrink-0">
                 Create article
               </Link>
             </div>
