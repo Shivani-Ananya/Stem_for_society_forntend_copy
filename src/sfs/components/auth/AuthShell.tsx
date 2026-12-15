@@ -30,7 +30,7 @@ export function AuthShell({
   title,
   description,
   brandTitle = 'Start Your Journey',
-  brandText = 'Explore, innovate, and connect with the STEM community',
+  brandText = 'Explore, innovate, and connect with the Ascendera community',
   scene = 'student',
   wide = false,
   children,

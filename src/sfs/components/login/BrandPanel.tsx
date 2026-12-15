@@ -26,7 +26,7 @@ interface BrandPanelProps {
  * Left panel: a real photograph from the site behind the welcome line. A deep-blue scrim rises from the bottom edge so the
  * words stay readable whatever the crop. On phones it becomes a short banner above the form.
  */
-export function BrandPanel({ title = 'Start Your Journey', text = 'Explore, innovate, and connect with the STEM community', scene = 'student' }: BrandPanelProps) {
+export function BrandPanel({ title = 'Start Your Journey', text = 'Explore, innovate, and connect with the Ascendera community', scene = 'student' }: BrandPanelProps) {
   const photo = scenes[scene]
   return (
     <section

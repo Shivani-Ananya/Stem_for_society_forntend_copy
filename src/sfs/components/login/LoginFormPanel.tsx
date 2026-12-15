@@ -78,7 +78,7 @@ export function LoginFormPanel({ loading, onGoogle, onSubmit }: LoginFormPanelPr
     >
       <div className="w-full max-w-[26rem]">
         <h1 id="login-title" className="text-[1.75rem] leading-tight font-semibold sm:text-[2rem]">
-          Login to STEM Portal
+          Login to Ascendera
         </h1>
 
         <form onSubmit={submit} noValidate className="mt-8">

@@ -73,7 +73,7 @@ const RefundPolicy: React.FC = () => {
             ),
           },
           {
-            title: "5. Event Cancellation by STEM",
+            title: "5. Event Cancellation by Ascendera",
             content: (
               <>
                 <ul className="list-disc pl-6 space-y-2">
