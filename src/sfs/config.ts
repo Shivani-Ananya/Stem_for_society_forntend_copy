@@ -18,6 +18,8 @@ export const links = {
   curriculum: pick(env.VITE_CURRICULUM_URL, ''),
   /** Header and footer Login: the platform's student sign-in page. */
   login: '/login',
+  /** Hero "Get Started": the student sign-up page. */
+  signup: '/signup',
   /** Scientific Communications (blog) lives on the current platform at /blog; set VITE_BLOG_URL when hosted elsewhere. */
   blog: pick(env.VITE_BLOG_URL, '/blog'),
   /** Existing partner and admin sign-in pages of the platform. */

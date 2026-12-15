@@ -88,12 +88,12 @@ function Row({ e }: { e: UpcomingSession }) {
         <p className="t-small !mt-2 line-clamp-2 text-white/80">{e.description}</p>
         <ul className="t-small mt-4 grid gap-2 p-0 font-medium text-white" aria-label="Details">
           <li className="flex list-none items-center gap-2.5">
-            <MapPin size={20} weight="fill" className="shrink-0 text-tint" aria-hidden="true" />
+            <MapPin size={20} weight="fill" className="shrink-0 text-gold" aria-hidden="true" />
             {e.location ? `${mode} at ${e.location}` : mode}
           </li>
           {partner && (
             <li className="flex list-none items-center gap-2.5">
-              <UserCircle size={20} weight="fill" className="shrink-0 text-tint" aria-hidden="true" />
+              <UserCircle size={20} weight="fill" className="shrink-0 text-gold" aria-hidden="true" />
               In collaboration with {partner}
             </li>
           )}
@@ -169,7 +169,7 @@ export function UpcomingEvents({ limit = 3, id = 'events' }: { limit?: number; i
               </ul>
             ) : (
               <div className="flex flex-col items-start gap-3 py-8">
-                <CalendarBlank size={32} className="text-tint" aria-hidden="true" />
+                <CalendarBlank size={32} className="text-gold" aria-hidden="true" />
                 <p className="t-heading !text-white">New training programmes and events will be announced soon</p>
                 <p className="t-body max-w-xl text-white/80">
                   Follow our community channels or check back shortly for upcoming Industry Skills, Professional Skills and Finishing School sessions.

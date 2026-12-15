@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { SmartLink } from './SmartLink'
 
-type Variant = 'primary' | 'secondary' | 'inverse'
+type Variant = 'primary' | 'secondary' | 'inverse' | 'gold'
 
 interface ButtonProps {
   href?: string

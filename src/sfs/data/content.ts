@@ -98,11 +98,15 @@ export const networkHighlights: readonly { icon: Icon; label: string }[] = [
   { icon: MapPin, label: 'Find a session near you' },
 ]
 
-/** Headline figures, as published on the platform's previous home page. */
+/**
+ * Headline figures shown in the home hero, from the Ascendera hero design (December 2026). The previous home page published
+ * 22,000+ trained students, 70+ industry partners and 40+ institution partners.
+ */
 export const stats = [
-  { value: '22,000+', label: 'Trained Students' },
-  { value: '70+', label: 'Industry Partners' },
-  { value: '40+', label: 'Institution Partners' },
+  { value: '50+', label: 'Skill Programs' },
+  { value: '100+', label: 'Industry Mentors' },
+  { value: '10,000+', label: 'Learners' },
+  { value: '50+', label: 'Academic & Industry Partners' },
 ] as const
 
 export interface Testimonial {

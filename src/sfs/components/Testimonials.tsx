@@ -20,9 +20,9 @@ const SLOTS = [
 
 /** One colour per card, all from the SFS palette: surface and text, the colour of the stars, and the rule above the name. */
 const PALETTE = [
-  { card: 'bg-deep text-white', star: 'text-tint', rule: 'border-white/25' },
+  { card: 'bg-deep text-white', star: 'text-gold', rule: 'border-white/25' },
   { card: 'bg-tint text-ink', star: 'text-deep', rule: 'border-ink/15' },
-  { card: 'bg-ink text-white', star: 'text-tint', rule: 'border-white/25' },
+  { card: 'bg-ink text-white', star: 'text-gold', rule: 'border-white/25' },
   { card: 'bg-brand text-ink', star: 'text-white', rule: 'border-ink/20' },
   { card: 'bg-white text-ink', star: 'text-deep', rule: 'border-ink/15' },
 ] as const
@@ -61,7 +61,7 @@ export function Testimonials() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="testimonials" aria-labelledby="testimonials-title" className="section overflow-hidden bg-surface">
+      <section id="testimonials" aria-labelledby="testimonials-title" className="section isolate overflow-hidden bg-surface">
         <div className="container-x">
           <SectionHeading
             id="testimonials-title"

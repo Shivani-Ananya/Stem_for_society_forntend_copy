@@ -11,6 +11,9 @@ export default {
 				tint: '#c0e1ff',
 				ink: '#111827',
 				surface: '#f2f8ff',
+				// Ascendera gold, from the flame in the logo: small icons, stars and the occasional button.
+				gold: '#f2b33d',
+				'gold-deep': '#d9961c',
 			},
 			borderRadius: {
 				control: '0.5rem',

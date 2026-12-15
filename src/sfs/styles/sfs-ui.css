@@ -16,6 +16,8 @@
   --color-tint: #c0e1ff;
   --color-ink: #111827;
   --color-surface: #f2f8ff;
+  --color-gold: #f2b33d;
+  --color-gold-deep: #d9961c;
   --radius-control: 0.5rem;
   --radius-card: 1rem;
   --radius-panel: 1.5rem;
@@ -198,6 +200,14 @@
 }
 :where(.sfs-ui) .btn-inverse:hover {
   background: var(--color-tint);
+}
+/* Gold: the logo's flame colour, with dark text for contrast. For one standout action, not every button. */
+:where(.sfs-ui) .btn-gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+:where(.sfs-ui) .btn-gold:hover {
+  background: var(--color-gold-deep);
 } /* ---- Surfaces and controls ------------------------------------------- */
 :where(.sfs-ui) .card {
   background: var(--color-white);
