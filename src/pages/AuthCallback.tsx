@@ -6,6 +6,21 @@ import { toast } from "react-toastify";
 import { api, queryClient } from "../lib/api";
 import { endSupabaseSession, supabase } from "../lib/supabase";
 import PhoneVerificationModal from "@/components1/PhoneVerificationModal";
+import { LogoLoader } from "@/components/LogoLoader";
+
+/**
+ * Back to the sign-in page, keeping the page the visitor was heading for (the Google button stored it before
+ * leaving), so an interrupted Google sign-in can simply be tried again.
+ */
+function loginPathKeepingReturn(): string {
+  try {
+    const returnTo = sessionStorage.getItem("postLoginRedirect");
+    if (returnTo && returnTo !== "/") return `/login?returnTo=${encodeURIComponent(returnTo)}`;
+  } catch {
+    /* storage unavailable */
+  }
+  return "/login";
+}
 
 /**
  * Completes a Google sign-in.
@@ -37,6 +52,19 @@ const AuthCallback = () => {
   const [pendingEmail, setPendingEmail] = useState("");
   /** Guards against the effect running twice under React 18 strict mode. */
   const startedRef = useRef(false);
+  /**
+   * Whether the page is still open. A ref rather than a variable inside the effect: under strict mode React
+   * mounts, unmounts and remounts once, and the startedRef guard means only the first run does the work, so a
+   * per-run variable would already read "unmounted" when that work finishes and the page would sit on
+   * "Completing sign-in…" for ever.
+   */
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   /** Stores the session this app issues, and sends the visitor on their way. */
   const completeSignIn = useCallback(
@@ -72,15 +100,23 @@ const AuthCallback = () => {
     if (startedRef.current) return;
     startedRef.current = true;
 
-    let isMounted = true;
-
     const finishAuth = async () => {
       try {
         const params = new URLSearchParams(window.location.search);
         const code = params.get("code");
 
-        // Surface Google's own refusal rather than reporting "no session".
-        const oauthError = params.get("error_description") || params.get("error");
+        /**
+         * Pressing Cancel (or "Back to app") on Google's page is not an error: say so gently and put the visitor
+         * back on the sign-in page. Anything else Google refuses is reported in Google's own words.
+         */
+        const oauthErrorCode = params.get("error");
+        if (oauthErrorCode === "access_denied") {
+          endSupabaseSession();
+          toast.info("Google sign-in was cancelled. You can try again or log in with your email.");
+          if (mountedRef.current) navigate(loginPathKeepingReturn(), { replace: true });
+          return;
+        }
+        const oauthError = params.get("error_description") || oauthErrorCode;
         if (oauthError) {
           throw new Error(oauthError);
         }
@@ -103,20 +139,29 @@ const AuthCallback = () => {
           session = data.session ?? null;
         }
 
+        /**
+         * Opened with nothing from Google at all - a bookmark, a refresh after the sign-in finished, or Back
+         * from the next page. There is nothing to finish and nothing went wrong, so no error message.
+         */
+        if (!session && !code) {
+          if (mountedRef.current) navigate(loginPathKeepingReturn(), { replace: true });
+          return;
+        }
+
         if (sessionError || !session?.access_token) {
           throw new Error(
             sessionError?.message || "Google did not return a session.",
           );
         }
 
-        if (!isMounted) return;
+        if (!mountedRef.current) return;
         setAccessToken(session.access_token);
 
         try {
           const response = await api().post<GoogleAuthResponse>("/auth/google", {
             accessToken: session.access_token,
           });
-          if (isMounted) completeSignIn(response.data);
+          if (mountedRef.current) completeSignIn(response.data);
         } catch (caught) {
           const error = caught as HttpErrorLike;
           /**
@@ -125,7 +170,7 @@ const AuthCallback = () => {
            * a real error.
            */
           if (error?.response?.data?.code === "PHONE_REQUIRED") {
-            if (isMounted) {
+            if (mountedRef.current) {
               setPendingEmail(session.user?.email ?? "");
               setShowPhoneVerification(true);
             }
@@ -138,14 +183,12 @@ const AuthCallback = () => {
         // The status only: the full error carries request config and headers.
         if (import.meta.env.DEV) console.error("Google sign-in failed:", error?.response?.status ?? error?.message);
         toastError(error, "Google sign-in failed");
-        if (isMounted) navigate("/login", { replace: true });
+        endSupabaseSession();
+        if (mountedRef.current) navigate(loginPathKeepingReturn(), { replace: true });
       }
     };
 
     void finishAuth();
-    return () => {
-      isMounted = false;
-    };
   }, [navigate, completeSignIn]);
 
   const handlePhoneVerificationSuccess = async (mobile: string) => {
@@ -176,17 +219,19 @@ const AuthCallback = () => {
       <PhoneVerificationModal
         isOpen={showPhoneVerification}
         onClose={() => {
+          // Closing the phone step abandons the sign-up: drop the half-finished Google session as well, so it
+          // cannot carry over to the next person on this computer.
           setShowPhoneVerification(false);
-          navigate("/login", { replace: true });
+          endSupabaseSession();
+          toast.info("Sign-up was not finished. You can continue with Google again at any time.");
+          navigate(loginPathKeepingReturn(), { replace: true });
         }}
         onSuccess={handlePhoneVerificationSuccess}
         userEmail={pendingEmail}
       />
       {!showPhoneVerification && (
-        <div role="status" aria-live="polite" className="card flex flex-col items-center px-10 py-10 text-center shadow-raised">
-          <img src="/images/brand/sfs-logo.png" alt="" width={56} height={56} className="mb-6 size-14 object-contain" />
-          <div className="login-spinner size-9 rounded-full border-[3px] border-tint border-t-deep" aria-hidden="true" />
-          <p className="t-body mt-5 font-medium">Completing sign-in...</p>
+        <div className="card px-10 py-10 shadow-raised">
+          <LogoLoader label="Completing sign-in…" />
         </div>
       )}
     </div>

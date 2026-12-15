@@ -1,11 +1,12 @@
 import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { MagnifyingGlass } from "@phosphor-icons/react";
 import CourseCard from "@/components1/CourseCard";
 import { useQuery } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import dayjs from "dayjs";
 import { api } from "@/lib/api";
+import { useUser } from "@/lib/hooks";
 import { GenericError, GenericResponse } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 import { PageFrame, PageHero } from "@/sfs/components/page/PageFrame";
@@ -73,12 +74,13 @@ interface FilterState {
   searchQuery: string;
 }
 
-function useTrainings() {
+function useTrainings(enabled: boolean) {
   return useQuery<
     { [key: string]: StudentTraining[] } | object,
     AxiosError<GenericError>
   >({
     queryKey: ["trainings"],
+    enabled,
     queryFn: async () => {
       const response = await api().get<GenericResponse<StudentTraining[]>>("/trainings");
       
@@ -132,7 +134,9 @@ function useTrainings() {
 
 const Courses = () => {
   const navigate = useNavigate();
-  const { data: trainings, isLoading, error } = useTrainings();
+  const { user, isLoading: isCheckingSignIn } = useUser();
+  // Only a signed-in student has courses to fetch.
+  const { data: trainings, isLoading, error } = useTrainings(Boolean(user));
   const [search, setSearch] = useState<string>("");
 
   const isUserEnrolled = (training: StudentTraining) => {
@@ -169,6 +173,34 @@ const Courses = () => {
       return result;
     }, {} as { [key: string]: StudentTraining[] });
   }, [trainings, search]);
+
+  if (isCheckingSignIn) return <PageLoading label="Loading your courses…" />;
+
+  /**
+   * Signed out (after logging out and pressing Back, an expired session, or a bookmark): ask them to log in
+   * instead of claiming they have no courses.
+   */
+  if (!user)
+    return (
+      <PageFrame tone="surface">
+        <PageHero background={headerImages.myCourses} title="My Courses" description="Your enrolled training programs and courses" />
+        <section className="section" aria-label="Log in to see your courses">
+          <div className="container-x">
+            <div className="card mx-auto max-w-xl px-6 py-14 text-center">
+              <p className="t-lead text-ink/70">Log in to see the courses you are enrolled in.</p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <Link to={`/login?returnTo=${encodeURIComponent("/courses")}`} className="btn btn-primary">
+                  Log in
+                </Link>
+                <Link to="/training" className="btn btn-secondary">
+                  Browse courses
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </PageFrame>
+    );
 
   if (isLoading) return <PageLoading label="Loading your courses…" />;
   if (error)
@@ -240,6 +272,9 @@ const Courses = () => {
             ) : (
               <div className="card mx-auto max-w-xl px-6 py-14 text-center">
                 <p className="t-lead text-ink/70">No enrolled courses found. Explore available courses to get started.</p>
+                <Link to="/training" className="btn btn-primary mt-6">
+                  Browse courses
+                </Link>
               </div>
             )}
           </div>

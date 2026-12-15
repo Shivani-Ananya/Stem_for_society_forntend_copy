@@ -45,5 +45,29 @@ async function loadWithRetry<T>(
     }
   }
 
+  /**
+   * Still failing after the retries almost always means a tab that stayed open across a deploy: the old file
+   * names no longer exist, so retrying can never work, but a reload picks up the new version and opens the page
+   * the visitor was going to. Reload once, quietly, and keep the loader showing meanwhile. A second failure
+   * within a minute means something else is wrong, so let the error page explain it.
+   */
+  if (reloadOnceForNewVersion()) return new Promise<T>(() => {});
   throw lastError;
+}
+
+const RELOAD_KEY = "sfs-reloaded-for-new-version";
+const RELOAD_WINDOW_MS = 60_000;
+
+function reloadOnceForNewVersion(): boolean {
+  try {
+    const last = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
+    if (Date.now() - last < RELOAD_WINDOW_MS) return false;
+    sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+  } catch {
+    // Without storage there is no way to avoid a reload loop, so do not reload.
+    return false;
+  }
+  addBreadcrumb("Reloading for a new site version after a chunk failed to load");
+  window.location.reload();
+  return true;
 }

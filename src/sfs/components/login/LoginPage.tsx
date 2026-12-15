@@ -1,5 +1,4 @@
 import { motion, MotionConfig } from 'framer-motion'
-import { useState } from 'react'
 import '@/sfs/styles/sfs-login.css'
 import { Navigate, useLocation } from 'react-router-dom'
 import { toast } from 'react-toastify'
@@ -7,6 +6,7 @@ import { queryClient, clearRoleSession } from '@/lib/api'
 import { useUser } from '@/lib/hooks'
 import { signInWithGoogle } from '@/lib/supabaseAuth'
 import { toastError } from '@/lib/utils'
+import { useRedirectBusy } from '@/lib/redirectBusy'
 import { BrandPanel } from './BrandPanel'
 import { LoginFormPanel } from './LoginFormPanel'
 
@@ -20,7 +20,8 @@ export function LoginPage() {
   const params = new URLSearchParams(location.search)
 
   const requested = params.get('role')?.toUpperCase()
-  const [googleBusy, setGoogleBusy] = useState(false)
+  // Busy only while we are handing over to Google; resets if the visitor comes back with Back or presses Stop.
+  const google = useRedirectBusy()
 
   const returnTo = params.get('returnTo')
   // Same-site paths only. "/\evil.com" passed the old "/" but not "//" test,
@@ -37,7 +38,7 @@ export function LoginPage() {
   const student = useUser({
     extraOnSuccess: () => {
       toast.success('Login was successful!')
-      setGoogleBusy(false)
+      google.stop()
     },
   })
 
@@ -48,7 +49,7 @@ export function LoginPage() {
   // A signed-in student has nothing to do here (same behaviour as before).
   if (student.user) return <Navigate to={safeReturnTo} replace />
 
-  const loading = student.isSigningIn || googleBusy
+  const loading = student.isSigningIn || google.busy
 
   const handleSubmit = (credentials: { email: string; password: string }) => {
     // Start from a clean session, as the previous login page did.
@@ -59,11 +60,12 @@ export function LoginPage() {
 
   const handleGoogle = async () => {
     try {
-      setGoogleBusy(true)
+      google.start()
       await signInWithGoogle('signin', safeReturnTo !== '/' ? safeReturnTo : undefined)
+      google.leaving()
     } catch (error) {
       toastError(error as Error, 'Failed to sign in with Google')
-      setGoogleBusy(false)
+      google.stop()
     }
   }
 

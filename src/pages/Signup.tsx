@@ -11,6 +11,8 @@ import { toast } from "react-toastify";
 import { api, queryClient, clearRoleSession } from "../lib/api";
 import { GenericError, GenericResponse } from "../lib/types";
 import { signInWithGoogle } from "../lib/supabaseAuth";
+import { useRedirectBusy } from "../lib/redirectBusy";
+import { LogoLoader } from "../components/LogoLoader";
 import { AuthDivider, AuthField, AuthShell, GoogleMark } from "@/sfs/components/auth/AuthShell";
 
 type SignUpForm = {
@@ -55,7 +57,9 @@ const Signup = () => {
     accept: false,
   });
 
-  const [isGoogleSigningUp, setIsGoogleSigningUp] = useState(false);
+  // Busy only while we are handing over to Google; resets if the visitor comes back with Back or presses Stop.
+  const google = useRedirectBusy();
+  const isGoogleSigningUp = google.busy;
 
   const signUpMutation = useSignUp(navigate);
 
@@ -117,12 +121,13 @@ const Signup = () => {
   const handleGoogleSignup = async () => {
     try {
       // Disable all background activities
-      setIsGoogleSigningUp(true);
+      google.start();
       await signInWithGoogle("signup");
+      google.leaving();
     } catch (error: unknown) {
       console.error('Google sign-up error:', error);
       toastError(error, "Failed to sign up with Google");
-      setIsGoogleSigningUp(false);
+      google.stop();
     }
   };
 
@@ -145,14 +150,14 @@ const Signup = () => {
         </>
       }
     >
-      {/* Global loading overlay for Google sign-up */}
+      {/* Shown while the page hands over to Google (same tab, not a popup). */}
       {isGoogleSigningUp && (
         <div role="alertdialog" aria-modal="true" aria-label="Signing up with Google" className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 px-4 backdrop-blur-sm">
           <div className="flex max-w-sm flex-col items-center rounded-card bg-white p-8 text-center shadow-overlay">
-            <div className="login-spinner size-10 rounded-full border-[3px] border-tint border-t-deep" aria-hidden="true" />
-            <p className="t-heading mt-5">Signing up with Google...</p>
-            <p className="t-small mt-2 text-ink/70">Please complete the sign-up process in the popup window</p>
-            <button type="button" onClick={() => setIsGoogleSigningUp(false)} className="t-small mt-5 text-deep underline underline-offset-4">
+            <LogoLoader label="" />
+            <p className="t-heading mt-5">Taking you to Google…</p>
+            <p className="t-small mt-2 text-ink/70">Finish signing up on Google's page. You'll come straight back here.</p>
+            <button type="button" onClick={google.stop} className="t-small mt-5 text-deep underline underline-offset-4">
               Cancel
             </button>
           </div>
