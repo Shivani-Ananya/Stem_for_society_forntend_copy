@@ -457,11 +457,7 @@ const BlogCreateContent = () => {
                   <SelectValue placeholder="Education Level" />
                 </SelectTrigger>
                 <SelectContent
-                  style={{
-                    zIndex: 50,
-                    position: "relative",
-                    backgroundColor: "white",
-                  }}
+                  style={{ backgroundColor: "white" }}
                 >
                   <SelectItem value="bachelors">Bachelor's Degree</SelectItem>
                   <SelectItem value="masters">Master's Degree</SelectItem>
@@ -479,11 +475,7 @@ const BlogCreateContent = () => {
                   <SelectValue placeholder="Department" />
                 </SelectTrigger>
                 <SelectContent
-                  style={{
-                    zIndex: 50,
-                    position: "relative",
-                    backgroundColor: "white",
-                  }} // Add this style
+                  style={{ backgroundColor: "white" }} // Add this style
                 >
                   <SelectItem value="biology">Biology</SelectItem>
                   <SelectItem value="chemistry">Chemistry</SelectItem>
@@ -505,11 +497,7 @@ const BlogCreateContent = () => {
                   <SelectValue placeholder="Designation" />
                 </SelectTrigger>
                 <SelectContent
-                  style={{
-                    zIndex: 50,
-                    position: "relative",
-                    backgroundColor: "white",
-                  }}
+                  style={{ backgroundColor: "white" }}
                 >
                   <SelectItem value="Software Engineer">
                     Software Engineer
@@ -561,11 +549,7 @@ const BlogCreateContent = () => {
                   <SelectValue placeholder="Select Category" />
                 </SelectTrigger>
                 <SelectContent
-                  style={{
-                    zIndex: 50,
-                    position: "relative",
-                    backgroundColor: "white",
-                  }}
+                  style={{ backgroundColor: "white" }}
                 >
                   <SelectItem value="Technology">Technology</SelectItem>
                   <SelectItem value="Research">Research</SelectItem>
