@@ -17,7 +17,7 @@ export function PartnerCTA() {
             </Reveal>
             <Reveal delay={0.08}>
               <p className="t-lead mt-4 max-w-xl text-ink/70">
-                Partner with STEM Society to strengthen STEM education, support future innovators, and create opportunities
+                Partner with Ascendera to strengthen STEM education, support future innovators, and create opportunities
                 that connect learning with industry.
               </p>
             </Reveal>

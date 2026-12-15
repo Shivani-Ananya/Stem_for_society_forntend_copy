@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { motion, MotionConfig } from "framer-motion";
 import { ArrowLeft, Compass, House, MagnifyingGlass } from "@phosphor-icons/react";
 import { PageFrame } from "@/sfs/components/page/PageFrame";
-import logo from "@/assets/logo.webp";
 
 /**
  * Where a lost visitor most likely meant to go.
@@ -43,8 +42,9 @@ export function NotFound({ variant = "site" }: NotFoundProps) {
     <div className="container-x flex min-h-[80vh] items-center justify-center pt-36 pb-16 sm:pb-24">
       <div className="w-full max-w-2xl text-center">
         {bare && (
-          <Link to="/" className="mb-10 inline-block">
-            <img src={logo} alt="STEM for Society" className="mx-auto h-12 w-auto" />
+          <Link to="/" className="mb-10 inline-flex flex-col items-center gap-3">
+            <img src="/images/brand/ascendera-emblem.png" alt="" width={187} height={260} className="h-14 w-auto" />
+            <img src="/images/brand/ascendera-wordmark.png" alt="Ascendera" width={440} height={51} className="h-auto w-36" />
           </Link>
         )}
 

@@ -1,48 +1,109 @@
 /*
- * Loading indicator built from the SFS logo: the DNA ring turns while the "STEM FOR SOCIETY" words in the
- * middle stay still and readable.
+ * Loading indicator built from the Ascendera emblem (the "A" with the flame above it).
  *
- * Both layers are the same logo image (downloaded once), cut apart with a circular mask. In the 256px logo the
- * words end at a radius of 75px and the DNA ring starts at 86px, so the cut sits at 80px, which is 62.5% of the
- * image's half-width ("closest-side"). A circular mask looks the same at every angle, so it can turn with the ring.
+ * The emblem is two pictures cut from the same logo, laid on top of each other on the same canvas:
+ *   ascendera-emblem-a.png      the two strokes of the "A" with the arrow tip
+ *   ascendera-emblem-flame.png  the flame
+ *
+ * What moves:
+ *   1. When the loader appears, the "A" rises into view from the bottom (0.9s).
+ *   2. The flame lights just after and keeps flickering gently from its base.
+ *   3. While loading goes on, a warm band of light sweeps up through the "A" every 2.4s, cut to the A's shape with a
+ *      mask of the same picture, so the page never looks frozen.
+ * Reduced motion: nothing rises or sweeps; the flame only glows softly.
  *
  * Global (not under .sfs-ui) so the admin and partner portals can use it too. index.html repeats these rules
- * inline for the first paint, before this stylesheet has loaded.
+ * inline (as .boot-emblem) for the first paint, before this stylesheet has loaded. Keep the two in step.
+ * The class name .logo-loader is also what public/boot-check.js looks for, so keep it.
  */
 .logo-loader {
   --logo-loader-size: 80px;
   position: relative;
-  display: inline-block;
+  display: inline-flex;
   flex: none;
+  justify-content: center;
   width: var(--logo-loader-size);
   height: var(--logo-loader-size);
 }
 .logo-loader--sm { --logo-loader-size: 44px; }
 .logo-loader--lg { --logo-loader-size: 112px; }
 
-.logo-loader__dna,
-.logo-loader__words {
+/* The emblem is taller than wide (187 x 260); it fills the box's height and sits in the middle. */
+.logo-loader__emblem {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 187 / 260;
+}
+
+.logo-loader__a,
+.logo-loader__flame,
+.logo-loader__sheen {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.logo-loader__dna {
-  -webkit-mask-image: radial-gradient(circle closest-side, transparent 62.5%, #000 62.5%);
-  mask-image: radial-gradient(circle closest-side, transparent 62.5%, #000 62.5%);
-  animation: logo-loader-spin 3.2s linear infinite;
-  will-change: transform;
-}
-.logo-loader__words {
-  -webkit-mask-image: radial-gradient(circle closest-side, #000 62.5%, transparent 62.5%);
-  mask-image: radial-gradient(circle closest-side, #000 62.5%, transparent 62.5%);
+
+.logo-loader__a {
+  animation: logo-loader-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes logo-loader-spin {
-  to { transform: rotate(360deg); }
+/* The flame's base sits at about 39% across and 36% down the canvas, so it flickers from there. */
+.logo-loader__flame {
+  transform-origin: 39% 36%;
+  animation:
+    logo-loader-light 0.6s 0.55s ease-out both,
+    logo-loader-flicker 1.8s 1.15s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 4px rgba(255, 184, 77, 0.45));
 }
 
-/* Reduced motion: the ring still turns, so the page does not look frozen, but slowly. */
+.logo-loader__sheen {
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    transparent 38%,
+    rgba(255, 228, 168, 0.9) 50%,
+    transparent 62%,
+    transparent 100%
+  );
+  background-size: 100% 300%;
+  background-position: 0 0%;
+  -webkit-mask: url("/images/brand/ascendera-emblem-a.png") center / 100% 100% no-repeat;
+  mask: url("/images/brand/ascendera-emblem-a.png") center / 100% 100% no-repeat;
+  animation: logo-loader-sheen 2.4s 0.9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes logo-loader-rise {
+  from { clip-path: inset(100% 0 0 0); translate: 0 8%; }
+  to { clip-path: inset(0 0 0 0); translate: 0 0; }
+}
+
+@keyframes logo-loader-light {
+  from { opacity: 0; translate: 0 6%; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes logo-loader-flicker {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(0.97, 1.05) skewX(-2deg); }
+  60% { transform: scale(1.02, 0.97) skewX(1.5deg); }
+  100% { transform: scale(0.98, 1.06) skewX(-1deg); }
+}
+
+/* The light band travels from below the "A" to above it, then waits a moment before the next pass. */
+@keyframes logo-loader-sheen {
+  0% { background-position: 0 0%; }
+  70%, 100% { background-position: 0 100%; }
+}
+
+@keyframes logo-loader-glow {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .logo-loader__dna { animation-duration: 12s; }
+  .logo-loader__a { animation: none; }
+  .logo-loader__sheen { display: none; }
+  .logo-loader__flame { animation: logo-loader-glow 2.4s ease-in-out infinite alternate; }
 }

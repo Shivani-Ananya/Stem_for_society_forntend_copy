@@ -21,7 +21,7 @@ export function CampusAmbassadorPage() {
               Campus Ambassador <span className="text-brand">Program</span>
             </h1>
             <p className="t-lead mt-5 max-w-xl text-ink/70">
-              Be the voice of STEM for Society on your campus. Inspire, engage and create impact in your college
+              Be the voice of Ascendera on your campus. Inspire, engage and create impact in your college
               community.
             </p>
             <div className="mt-8">

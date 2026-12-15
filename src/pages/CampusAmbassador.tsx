@@ -12,10 +12,10 @@ import { toast } from "react-toastify";
 import { DateInput } from "@mantine/dates";
 
 const WHY_JOIN_POINTS = [
-  "Access to exclusive STEM for Society opportunities and a chance to win a Campus Ambassador Points",
+  "Access to exclusive Ascendera opportunities and a chance to win a Campus Ambassador Points",
   "Certificates of recognition for your contributions",
-  "Opportunities to network with fellow participants and free access to Stem for Society Conference",
-  "30% discount in all the program offered by Stem for Society",
+  "Opportunities to network with fellow participants and free access to Ascendera Conference",
+  "30% discount in all the program offered by Ascendera",
 ];
 
 type EduType = "UG" | "PG" | "PhD";
@@ -82,15 +82,15 @@ export default function CampusAmbassador() {
         kicker={
           <span className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5">
             <Megaphone size={18} aria-hidden="true" />
-            Stem for Society Campus Ambassador (CA) recruitment
+            Ascendera Campus Ambassador (CA) recruitment
           </span>
         }
-        title="Join the Stem for Society Campus Ambassador Program!"
+        title="Join the Ascendera Campus Ambassador Program!"
         description={
           <p>
-            Embrace the role of a <span className="font-semibold text-white">Stem For Society</span> Campus Ambassador at your college or
+            Embrace the role of an <span className="font-semibold text-white">Ascendera</span> Campus Ambassador at your college or
             university and help us spread the excitement far and wide! As a Campus Ambassador, you will be instrumental in promoting the
-            festival, engaging with fellow students, and infusing the spirit of Stem for Society into your campus community
+            festival, engaging with fellow students, and infusing the spirit of Ascendera into your campus community
           </p>
         }
       />
@@ -113,7 +113,7 @@ export default function CampusAmbassador() {
             <Reveal delay={0.08} className="on-dark rounded-card bg-deep p-6 sm:p-8">
               <h3 className="t-heading !text-white">Ready to apply?</h3>
               <p className="t-body mt-2 text-white/85">
-                Sign up today to embark on this exciting journey. Let’s make Stem for Society unforgettable together!
+                Sign up today to embark on this exciting journey. Let’s make Ascendera unforgettable together!
               </p>
             </Reveal>
           </div>

@@ -5,7 +5,7 @@ import { headerImages } from "@/sfs/data/headerImages";
 const RefundPolicy: React.FC = () => {
   return (
     <PageFrame>
-      <PageHero background={headerImages.refund} title="Refund & Cancellation Policy" description="STEM for Society | Effective Date: January 2026" />
+      <PageHero background={headerImages.refund} title="Refund & Cancellation Policy" description="Ascendera | Effective Date: January 2026" />
 
       <section className="section" aria-label="Refund & Cancellation Policy">
         <div className="container-x">
@@ -13,7 +13,7 @@ const RefundPolicy: React.FC = () => {
 
         {/* Intro */}
         <p className="t-lead mb-10 text-ink/80">
-          At STEM for Society, we strive to make every program meaningful.
+          At Ascendera, we strive to make every program meaningful.
           This policy is designed to be fair, transparent, and easy to
           understand for students and parents.
         </p>

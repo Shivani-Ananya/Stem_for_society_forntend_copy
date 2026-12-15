@@ -64,7 +64,7 @@ const WhyChooseSection = () => {
                 Why Choose
               </h2>
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-blue-600">
-                Stem for Society ?
+                Ascendera ?
               </h2>
             </div>
           </div>

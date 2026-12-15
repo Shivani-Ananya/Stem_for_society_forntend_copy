@@ -30,7 +30,7 @@ export function BrandPanel({ title = 'Start Your Journey', text = 'Explore, inno
   const photo = scenes[scene]
   return (
     <section
-      aria-label="Welcome to STEM for Society"
+      aria-label="Welcome to Ascendera"
       className="relative isolate flex min-h-[14.5rem] flex-col overflow-hidden text-white sm:min-h-[17rem] lg:min-h-0"
     >
       <motion.img
@@ -50,13 +50,20 @@ export function BrandPanel({ title = 'Start Your Journey', text = 'Explore, inno
       <div aria-hidden="true" className="login-scrim absolute inset-0 -z-10" />
 
       <div className="flex flex-1 flex-col p-6 sm:p-8 lg:p-10">
-        <Link to="/" aria-label="STEM for Society home" className="on-dark w-fit rounded-control">
+        <Link to="/" aria-label="Ascendera home" className="on-dark flex w-fit items-center gap-3 rounded-control">
           <img
-            src="/images/brand/sfs-logo.png"
-            alt="STEM for Society"
-            width={64}
-            height={64}
-            className="size-12 object-contain brightness-0 invert sm:size-16"
+            src="/images/brand/ascendera-emblem.png"
+            alt=""
+            width={187}
+            height={260}
+            className="h-12 w-auto object-contain brightness-0 invert sm:h-16"
+          />
+          <img
+            src="/images/brand/ascendera-wordmark.png"
+            alt="Ascendera"
+            width={440}
+            height={51}
+            className="h-auto w-32 brightness-0 invert sm:w-40"
           />
         </Link>
 

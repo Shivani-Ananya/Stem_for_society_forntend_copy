@@ -6,9 +6,9 @@ const faqs = [
     category: "General Information",
     questions: [
       {
-        question: "What is 'Stem for Society'?",
+        question: "What is 'Ascendera'?",
         answer:
-          "'Stem for Society' is an edutech platform focused on developing skills, offering internships, and enhancing employability in STEM fields through industry collaborations and innovative programs.",
+          "'Ascendera' is an edutech platform focused on developing skills, offering internships, and enhancing employability in STEM fields through industry collaborations and innovative programs.",
       },
       {
         question: "Who can enroll in the programs?",
@@ -16,7 +16,7 @@ const faqs = [
           "Scientists, researchers, students (PhD, master's, bachelor's), and professionals aiming to excel in their careers are eligible to enroll.",
       },
       {
-        question: "What distinguishes 'Stem for Society' from other platforms?",
+        question: "What distinguishes 'Ascendera' from other platforms?",
         answer:
           "Our platform combines industry-driven training, mentorship, and real-world problem-solving with a focus on scientific communication and career guidance.",
       },
@@ -83,7 +83,7 @@ const faqs = [
       {
         question: "How can blogging help my career?",
         answer:
-          "Blogging through 'Stem for Society' enhances your visibility as a thought leader, improves communication skills, and showcases your expertise to peers and employers.",
+          "Blogging through 'Ascendera' enhances your visibility as a thought leader, improves communication skills, and showcases your expertise to peers and employers.",
       },
       {
         question: "Are there workshops on writing for the general public?",
@@ -126,7 +126,7 @@ const faqs = [
     category: "Networking Opportunities",
     questions: [
       {
-        question: "How does 'Stem for Society' help with networking?",
+        question: "How does 'Ascendera' help with networking?",
         answer:
           "We organize events, webinars, and forums where participants can connect with peers, industry professionals, and mentors.",
       },

@@ -112,8 +112,8 @@ export function Navbar() {
           </div>
 
           {/* Centre: the grid keeps the logo centred on the whole bar */}
-          <SmartLink href={onHome ? '#home' : '/'} aria-label="STEM for Society, home" className="justify-self-center rounded-card px-2">
-            <img src="/images/brand/sfs-logo.png" alt="STEM for Society" width={64} height={64} className={`size-14 object-contain sm:size-16 ${blue ? 'brightness-0 invert' : ''}`} />
+          <SmartLink href={onHome ? '#home' : '/'} aria-label="Ascendera, home" className="justify-self-center rounded-card px-2">
+            <img src="/images/brand/ascendera-emblem.png" alt="Ascendera" width={187} height={260} className={`h-14 w-auto object-contain sm:h-16 ${blue ? 'brightness-0 invert' : ''}`} />
           </SmartLink>
 
           {/* Right */}

@@ -6,7 +6,7 @@ export default function PrivacyPolicy() {
         <div className="max-w-5xl flex flex-col gap-3">
           <h1 className="text-2xl text-center font-semibold">Privacy Policy</h1>
           <p className="text-justify">
-            STEM for SOCIETY (“we,” “our,” or “us”) is committed to safeguarding
+            Ascendera (“we,” “our,” or “us”) is committed to safeguarding
             your privacy. This Privacy Policy outlines the types of information
             we collect, how we use it, and the measures we take to protect it in
             compliance with applicable laws, including the Information

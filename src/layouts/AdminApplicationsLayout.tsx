@@ -17,7 +17,7 @@ export default function AdminApplicationsLayout() {
       <div className="p-4 space-y-3 h-full">
         <h4 className="text-3xl font-semibold">Applications</h4>
         <p className="text-gray-700">
-          Contains all applications for STEM 4 SOCIETY programs
+          Contains all applications for ASCENDERA programs
         </p>
       </div>
       <Tabs onChange={(url) => navigate(url!)}>

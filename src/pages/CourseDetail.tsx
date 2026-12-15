@@ -196,7 +196,7 @@ function RatingAndFeedback({
         key: RZPY_KEYID,
         amount: Number(order.amount) * 100,
         currency: "INR",
-        name: "STEM For Society",
+        name: "Ascendera",
         description: training?.title || "Course Enrollment",
         image: `${window.location.origin}/logo-01.png`,
         order_id: order.orderId,
@@ -430,7 +430,7 @@ function RatingAndFeedback({
                 </button>
                 <button
                   type="button"
-                  onClick={() => window.open(`https://www.linkedin.com/shareArticle?mini=true&url=${training.enrolments?.[0]?.certificate}&text=I completed ${training.title} on STEM for Society!`, "_blank")}
+                  onClick={() => window.open(`https://www.linkedin.com/shareArticle?mini=true&url=${training.enrolments?.[0]?.certificate}&text=I completed ${training.title} on Ascendera!`, "_blank")}
                   className="btn btn-secondary w-full"
                 >
                   <FaLinkedin size={16} aria-hidden="true" />

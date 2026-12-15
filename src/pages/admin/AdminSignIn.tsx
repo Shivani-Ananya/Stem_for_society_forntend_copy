@@ -61,7 +61,7 @@ export default function AdminSignIn() {
           : "Enter your credentials to access the admin panel."
       }
       brandTitle="Innovate, Incubate and Impact"
-      brandText="STEM for Society administration."
+      brandText="Ascendera administration."
     >
       <form className="grid gap-5" onSubmit={handleSubmit}>
         <AuthField label="Email Address" htmlFor={`${id}-email`}>

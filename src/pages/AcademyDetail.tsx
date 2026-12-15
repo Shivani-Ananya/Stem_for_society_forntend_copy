@@ -259,7 +259,7 @@ const AcademyDetail = () => {
         key: RZPY_KEYID,
         amount: Number(order.amount) * 100,
         currency: "INR",
-        name: "STEM For Society",
+        name: "Ascendera",
         description: course?.title || "Course Enrollment",
         image: `${window.location.origin}/logo-01.png`,
         order_id: order.orderId,
@@ -446,7 +446,7 @@ const AcademyDetail = () => {
             ["Attendance:", "Arrive at the venue 20 minutes early for check-in and material collection."],
             ["Fees:", "Registration fees and refunds are processed strictly as per the Refund Policy."],
             ["Property:", "Participants are liable for any damage caused to venue equipment or tools."],
-            ["Privacy:", "Personal info shared with STEM for Society and providers for registration."],
+            ["Privacy:", "Personal info shared with Ascendera and providers for registration."],
             ["Safety:", "Must follow all onsite safety protocols and venue-specific guidelines."],
           ],
         }
@@ -457,7 +457,7 @@ const AcademyDetail = () => {
               ["Access:", "Class link and venue details will be shared prior to the session. Join or arrive early."],
               ["Requirements:", "Stable internet for online; follow onsite safety protocols for offline attendance."],
               ["Fees:", "Registration fees and refunds are processed strictly as per the Refund Policy."],
-              ["Privacy:", "Data shared with STEM for Society and providers per data protection laws."],
+              ["Privacy:", "Data shared with Ascendera and providers per data protection laws."],
               ["Conduct:", "Unauthorized recording or distribution of digital content is prohibited."],
             ],
           }
@@ -467,7 +467,7 @@ const AcademyDetail = () => {
               ["Access:", "Link shared on session day; join 10 minutes early for tech checks."],
               ["Requirements:", "Stable internet connection and functional audio/video hardware required."],
               ["Fees:", "Registration fees and refunds are processed strictly as per the Refund Policy."],
-              ["Privacy:", "Data shared with STEM for Society and providers per data protection laws."],
+              ["Privacy:", "Data shared with Ascendera and providers per data protection laws."],
               ["Conduct:", "Unauthorized recording or distribution of digital content is prohibited."],
             ],
           };
@@ -556,7 +556,7 @@ const AcademyDetail = () => {
                   </Link>
                   <Link
                     target="_blank"
-                    to={`https://www.linkedin.com/shareArticle?mini=true&url=${course.enrolments[0].certificate}&text=Hello connections! I have completed a course with STEM for society website and have earned a certificate on ${course.title}`}
+                    to={`https://www.linkedin.com/shareArticle?mini=true&url=${course.enrolments[0].certificate}&text=Hello connections! I have completed a course with Ascendera website and have earned a certificate on ${course.title}`}
                     className="btn btn-secondary"
                   >
                     <FaLinkedin size={16} aria-hidden="true" />

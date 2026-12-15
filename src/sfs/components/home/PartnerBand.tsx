@@ -13,7 +13,7 @@ export function PartnerBand() {
             Build Something Meaningful With Us
           </h2>
           <p className="t-lead mt-7 max-w-xl text-ink/70">
-            Partner with STEM Society to strengthen STEM education, support future innovators, and create opportunities that
+            Partner with Ascendera to strengthen STEM education, support future innovators, and create opportunities that
             connect learning with industry.
           </p>
         </div>

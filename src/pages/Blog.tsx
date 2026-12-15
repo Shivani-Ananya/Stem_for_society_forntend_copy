@@ -124,7 +124,7 @@ const Blog = () => {
           of appreciation, recognizing your efforts to make science accessible and engaging for all.
         </p>
         <p className="mt-3">
-          Stem for Society invites Scientist, Postdoc, PhD, masters, bachelor students and researchers to share their research journey by
+          Ascendera invites Scientist, Postdoc, PhD, masters, bachelor students and researchers to share their research journey by
           writing blogs about their publication or scientific information aimed at the general public and society! By sharing insights and
           engaging with readers, you can foster community connections and encourage meaningful discussions around your research.
         </p>

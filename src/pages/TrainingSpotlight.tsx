@@ -130,7 +130,7 @@ function TrainingSpotlight() {
         key: RZPY_KEYID,
         amount: Number(order.amount) * 100,
         currency: "INR",
-        name: "Stem for Society",
+        name: "Ascendera",
         description: "Premium plan purchase",
         image: `${window.location.origin}/logo-01.png`,
         order_id: order.orderId,
@@ -371,7 +371,7 @@ function TrainingSpotlight() {
                   <Link
                     target="_blank"
                     className="btn btn-secondary"
-                    to={`https://www.linkedin.com/shareArticle?mini=true&url=${event.enrolments?.[0]?.certificate}&text=Hello connections! I have completed a course with STEM for society website and have earned a certificate on ${event.title}`}
+                    to={`https://www.linkedin.com/shareArticle?mini=true&url=${event.enrolments?.[0]?.certificate}&text=Hello connections! I have completed a course with Ascendera website and have earned a certificate on ${event.title}`}
                   >
                     <FaLinkedin aria-hidden="true" /> Share
                   </Link>

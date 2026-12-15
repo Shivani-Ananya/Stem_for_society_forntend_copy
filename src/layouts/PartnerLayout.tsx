@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import logo from "../assets/logo.webp";
 import { usePartner } from "../lib/hooks";
 import { useDailySignOut } from "../lib/useDailySignOut";
 import { cn } from "../lib/utils";
@@ -104,13 +103,13 @@ export default function PartnerLayout() {
           {/* Logo Section */}
           <div className="flex items-center justify-between p-5 border-b border-gray-200 flex-shrink-0">
             <Link to="/" className="flex items-center gap-3 min-w-0">
-              <img src={logo} alt="S4S Logo" className="h-10 w-auto flex-shrink-0" />
+              <img src="/images/brand/ascendera-emblem.png" alt="Ascendera" width={187} height={260} className="h-10 w-auto flex-shrink-0" />
               <div className="min-w-0">
                 <Text fw={700} size="sm" className="text-gray-900 truncate">
                   Partner Panel
                 </Text>
                 <Text size="xs" c="dimmed" className="text-gray-500 truncate">
-                  STEM for Society
+                  Ascendera
                 </Text>
               </div>
             </Link>

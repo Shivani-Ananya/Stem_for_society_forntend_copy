@@ -94,7 +94,7 @@ export function EnquiryModal({ request, onClose }: { request: EnquiryRequest; on
             <p className="t-label flex items-center gap-2">
               <Check size={18} aria-hidden="true" /> Thank you. We have your details.
             </p>
-            <p className="t-body mt-2 text-ink/70">Thank you for your interest in STEM for Society. Our team will get back to you shortly.</p>
+            <p className="t-body mt-2 text-ink/70">Thank you for your interest in Ascendera. Our team will get back to you shortly.</p>
             <button type="button" onClick={onClose} className="btn btn-primary mt-5">
               Close
             </button>

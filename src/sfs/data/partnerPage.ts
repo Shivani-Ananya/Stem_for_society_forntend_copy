@@ -79,7 +79,7 @@ export const partnerCategories: readonly PartnerCategory[] = [
 export const registerIntro = {
   title: 'Register Your Organisation',
   lead: "Let's build a stronger ecosystem together.",
-  description: 'Tell us about your organisation and how you would like to collaborate with STEM for Society.',
+  description: 'Tell us about your organisation and how you would like to collaborate with Ascendera.',
   message: 'Together for a Greater Impact',
   image: '/images/pages/partner-register.jpg',
   alt: 'Two professionals shaking hands across a table',

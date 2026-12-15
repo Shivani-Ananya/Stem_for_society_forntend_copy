@@ -5,11 +5,13 @@
 	<meta charset="UTF-8" />
 
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>Stem For Society</title>
+	<title>Ascendera</title>
 	<!-- A 64px icon. Without this link browsers fetch the 214 KB favicon.ico on every visit. -->
 	<link rel="icon" type="image/png" href="/favicon-64.png" />
-	<!-- The loading screen shows this logo before anything else. -->
-	<link rel="preload" as="image" href="/images/brand/sfs-logo.png" />
+	<!-- The loading screen shows the Ascendera emblem and wordmark before anything else. -->
+	<link rel="preload" as="image" href="/images/brand/ascendera-emblem-a.png" />
+	<link rel="preload" as="image" href="/images/brand/ascendera-emblem-flame.png" />
+	<link rel="preload" as="image" href="/images/brand/ascendera-wordmark.png" />
 	<!-- Removed external Google Fonts. Poppins is now provided via @fontsource/poppins -->
 	<!-- Without JavaScript the first-load screen would never leave, so hide it. -->
 	<noscript>
@@ -26,11 +28,15 @@
 		boot-check.js drives it; React never touches it. The logo matches the app's LogoLoader
 		(src/styles/logo-loader.css), with the same rules inlined below for the first paint.
 	-->
-	<div id="boot-screen" role="progressbar" aria-label="Loading STEM for Society" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+	<div id="boot-screen" role="progressbar" aria-label="Loading Ascendera" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
 		<div class="boot-inner">
 			<div id="boot-logo" class="boot-logo" aria-hidden="true">
-				<img class="boot-logo__dna" src="/images/brand/sfs-logo.png" alt="" width="112" height="112">
-				<img class="boot-logo__words" src="/images/brand/sfs-logo.png" alt="" width="112" height="112">
+				<div class="boot-emblem">
+					<img class="boot-emblem__a" src="/images/brand/ascendera-emblem-a.png" alt="" width="187" height="260">
+					<span class="boot-emblem__sheen"></span>
+					<img class="boot-emblem__flame" src="/images/brand/ascendera-emblem-flame.png" alt="" width="187" height="260">
+				</div>
+				<img class="boot-wordmark" src="/images/brand/ascendera-wordmark.png" alt="" width="440" height="51">
 			</div>
 			<div id="boot-progress" class="boot-progress" aria-hidden="true">
 				<div class="boot-bar"><span id="boot-bar-fill" class="boot-bar__fill"></span></div>
@@ -73,31 +79,85 @@
 		}
 
 		.boot-logo {
-			position: relative;
-			width: 112px;
-			height: 112px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			margin: 0 auto;
 		}
 
-		.boot-logo__dna,
-		.boot-logo__words {
+		/*
+			The Ascendera emblem: the "A" rises in, the flame lights and flickers, and a warm light sweeps up through
+			the "A" while loading goes on. Same rules as .logo-loader in src/styles/logo-loader.css; keep them in step.
+		*/
+		.boot-emblem {
+			position: relative;
+			height: 120px;
+			aspect-ratio: 187 / 260;
+		}
+
+		.boot-emblem__a,
+		.boot-emblem__flame,
+		.boot-emblem__sheen {
 			position: absolute;
 			inset: 0;
 			width: 100%;
 			height: 100%;
 		}
 
-		/* The DNA ring turns; the words in the middle stay still. See src/styles/logo-loader.css for the 62.5% cut. */
-		.boot-logo__dna {
-			-webkit-mask-image: radial-gradient(circle closest-side, transparent 62.5%, #000 62.5%);
-			mask-image: radial-gradient(circle closest-side, transparent 62.5%, #000 62.5%);
-			animation: boot-spin 3.2s linear infinite;
-			will-change: transform;
+		.boot-emblem__a {
+			animation: boot-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 		}
 
-		.boot-logo__words {
-			-webkit-mask-image: radial-gradient(circle closest-side, #000 62.5%, transparent 62.5%);
-			mask-image: radial-gradient(circle closest-side, #000 62.5%, transparent 62.5%);
+		.boot-emblem__flame {
+			transform-origin: 39% 36%;
+			animation:
+				boot-light 0.6s 0.55s ease-out both,
+				boot-flicker 1.8s 1.15s ease-in-out infinite alternate;
+			filter: drop-shadow(0 0 5px rgba(255, 184, 77, 0.45));
+		}
+
+		.boot-emblem__sheen {
+			background: linear-gradient(to top, transparent 0%, transparent 38%, rgba(255, 228, 168, 0.9) 50%, transparent 62%, transparent 100%);
+			background-size: 100% 300%;
+			background-position: 0 0%;
+			-webkit-mask: url("/images/brand/ascendera-emblem-a.png") center / 100% 100% no-repeat;
+			mask: url("/images/brand/ascendera-emblem-a.png") center / 100% 100% no-repeat;
+			animation: boot-sheen 2.4s 0.9s ease-in-out infinite;
+		}
+
+		.boot-wordmark {
+			display: block;
+			width: 176px;
+			height: auto;
+			margin-top: 16px;
+			animation: boot-light 0.6s 0.7s ease-out both;
+		}
+
+		@keyframes boot-rise {
+			from { clip-path: inset(100% 0 0 0); translate: 0 8%; }
+			to { clip-path: inset(0 0 0 0); translate: 0 0; }
+		}
+
+		@keyframes boot-light {
+			from { opacity: 0; translate: 0 6%; }
+			to { opacity: 1; translate: 0 0; }
+		}
+
+		@keyframes boot-flicker {
+			0% { transform: scale(1, 1) skewX(0deg); }
+			30% { transform: scale(0.97, 1.05) skewX(-2deg); }
+			60% { transform: scale(1.02, 0.97) skewX(1.5deg); }
+			100% { transform: scale(0.98, 1.06) skewX(-1deg); }
+		}
+
+		@keyframes boot-sheen {
+			0% { background-position: 0 0%; }
+			70%, 100% { background-position: 0 100%; }
+		}
+
+		@keyframes boot-glow {
+			from { opacity: 0.8; }
+			to { opacity: 1; }
 		}
 
 		.boot-progress {
@@ -134,14 +194,10 @@
 			font-size: 13px;
 		}
 
-		@keyframes boot-spin {
-			to {
-				transform: rotate(360deg);
-			}
-		}
-
 		@media (prefers-reduced-motion: reduce) {
-			.boot-logo__dna { animation-duration: 12s; }
+			.boot-emblem__a, .boot-wordmark { animation: none; }
+			.boot-emblem__sheen { display: none; }
+			.boot-emblem__flame { animation: boot-glow 2.4s ease-in-out infinite alternate; }
 			#boot-screen { transition: none; }
 		}
 	</style>

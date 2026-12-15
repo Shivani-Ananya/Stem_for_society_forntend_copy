@@ -72,7 +72,7 @@ const BlogListing: React.FC = () => {
         description={
           <>
             <p>
-              Stem for Society invites scientists, postdocs, PhD, master’s and bachelor students and researchers to write about their publications
+              Ascendera invites scientists, postdocs, PhD, master’s and bachelor students and researchers to write about their publications
               or scientific findings for the general public. Sharing what you learn builds community and starts conversations about your research.
             </p>
             {/* Folded away so the header stays short and the articles start on the first screen. */}

@@ -5,7 +5,7 @@ import { Reveal } from '../ui/Reveal'
 import { TiltCard, type Pointer } from './TiltCard'
 
 const reasons: { title: string; text: string; Icon: Icon }[] = [
-  { title: 'Represent STEM for Society', text: 'Be the face of our mission on your campus.', Icon: Megaphone },
+  { title: 'Represent Ascendera', text: 'Be the face of our mission on your campus.', Icon: Megaphone },
   { title: 'Grow Your Network', text: 'Connect with mentors, experts and peers.', Icon: UsersThree },
   { title: 'Build Your Skills', text: 'Learn, lead and organize impactful events.', Icon: GraduationCap },
   { title: 'Create Impact', text: 'Drive change and inspire your community.', Icon: RocketLaunch },
@@ -13,10 +13,10 @@ const reasons: { title: string; text: string; Icon: Icon }[] = [
 
 /** The program's existing perks, kept word for word from the previous page. */
 const perks = [
-  'Access to exclusive STEM for Society opportunities and a chance to win a Campus Ambassador Points',
+  'Access to exclusive Ascendera opportunities and a chance to win a Campus Ambassador Points',
   'Certificates of recognition for your contributions',
-  'Opportunities to network with fellow participants and free access to Stem for Society Conference',
-  '30% discount in all the program offered by Stem for Society',
+  'Opportunities to network with fellow participants and free access to Ascendera Conference',
+  '30% discount in all the program offered by Ascendera',
 ]
 
 /** Cursor-follow tilt only makes sense with a real mouse; touch screens keep the entrance animation only. */

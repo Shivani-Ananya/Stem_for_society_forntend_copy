@@ -11,7 +11,7 @@ export function WhatsAppCard() {
       <div className="mx-auto w-56 rounded-card border border-tint bg-white p-3 sm:w-64">
         <img
           src={community.whatsappQr}
-          alt="QR code to join the STEM for Society WhatsApp community"
+          alt="QR code to join the Ascendera WhatsApp community"
           width={1024}
           height={1024}
           decoding="async"

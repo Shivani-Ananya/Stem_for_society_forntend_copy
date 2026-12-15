@@ -339,7 +339,7 @@ export function CourseDetailLayout({
                     ))}
                   </ul>
                   <p className="t-small mt-5 text-ink/55">
-                    By registering, you agree to share your details with STEM for Society and the course provider, as per data protection laws.
+                    By registering, you agree to share your details with Ascendera and the course provider, as per data protection laws.
                   </p>
                 </Reveal>
               )}
@@ -365,9 +365,9 @@ export function CourseDetailLayout({
                 <IconTile Icon={UserCircle} />
                 <div className="min-w-0">
                   <p className="t-small font-medium text-brand">Hosted by</p>
-                  <p className="t-heading">{host || "STEM for Society"}</p>
+                  <p className="t-heading">{host || "Ascendera"}</p>
                   <p className="t-small mt-1 text-ink/65">
-                    {host ? "In partnership with STEM for Society." : "Learn, innovate and build a better tomorrow."}
+                    {host ? "In partnership with Ascendera." : "Learn, innovate and build a better tomorrow."}
                   </p>
                 </div>
               </div>
@@ -434,7 +434,7 @@ export function RegisterPanel({
     { I: VideoCamera, label: mode === "OFFLINE" ? "Hands-on, in-person session" : "Live, interactive session" },
     { I: ChatCircleText, label: "Ask the instructor directly" },
     { I: Certificate, label: "E-certificate on completion" },
-    { I: Headset, label: "Help from the STEM for Society team" },
+    { I: Headset, label: "Help from the Ascendera team" },
   ];
   return (
     <Reveal className="card overflow-hidden p-0 shadow-raised">

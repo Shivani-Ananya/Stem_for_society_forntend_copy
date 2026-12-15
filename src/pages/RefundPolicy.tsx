@@ -6,7 +6,7 @@ export default function RefundPolicy() {
         <div className="max-w-5xl flex flex-col gap-3">
           <h1 className="text-2xl text-center font-semibold">Refund Policy</h1>
           <p className="text-justify">
-            At STEM for SOCIETY, we prioritize your satisfaction with our
+            At Ascendera, we prioritize your satisfaction with our
             courses. This policy details the rules governing refunds,
             cancellations, and rescheduling.
           </p>
@@ -41,7 +41,7 @@ export default function RefundPolicy() {
                   </ul>
                 </li>
                 <li>
-                  By STEM for SOCIETY:
+                  By Ascendera:
                   <ul className="list-disc pl-5">
                     <li>
                       We can cancel courses due to unforeseen circumstances;
@@ -98,7 +98,7 @@ export default function RefundPolicy() {
                   </ul>
                 </li>
                 <li>
-                  By STEM for SOCIETY:
+                  By Ascendera:
                   <ul className="list-disc pl-5">
                     <li>
                       We will promptly notify users if we need to reschedule and
@@ -175,7 +175,7 @@ export default function RefundPolicy() {
                 <li>
                   For questions, reach us at:
                   <ul className="list-disc pl-5">
-                    <li>STEM for SOCIETY</li>
+                    <li>Ascendera</li>
                   </ul>
                 </li>
               </ul>

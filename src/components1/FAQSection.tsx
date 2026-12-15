@@ -18,7 +18,7 @@ const FAQSection = () => {
   const faqCategories = {
     "General Information": [
       { 
-        question: "What is STEM for Society?", 
+        question: "What is Ascendera?", 
         answer: "We are a leading organization providing comprehensive STEM education and training programs to bridge the gap between academic knowledge and industry requirements." 
       },
       { 

@@ -30,10 +30,10 @@ const SignupLayout = ({ children, title, subtitle, formBackgroundColor = false }
           <div className="text-center text-white">
             <img 
               src="/lovable-uploads/ceabc523-dba1-475b-b670-7ed6b88782a1.png" 
-              alt="STEM for Society Logo" 
+              alt="Ascendera Logo" 
               className="h-40 w-40 md:h-56 md:w-56 lg:h-72 lg:w-72 opacity-50 mx-auto mb-8 animate-pulse-glow-delayed"
             />
-            <h1 className="text-4xl font-bold mb-4">STEM FOR SOCIETY</h1>
+            <h1 className="text-4xl font-bold mb-4">ASCENDERA</h1>
             <p className="text-xl">
               {title ? `Join us to ${title}` : "Let's Innovate, Incubate and Impact the world together!"}
             </p>
@@ -81,10 +81,10 @@ const SignupLayout = ({ children, title, subtitle, formBackgroundColor = false }
             <div className="text-center text-white">
               <img 
                 src="/lovable-uploads/ceabc523-dba1-475b-b670-7ed6b88782a1.png" 
-                alt="STEM for Society Logo" 
+                alt="Ascendera Logo" 
                 className="h-24 w-24 mx-auto mb-4 opacity-50"
               />
-              <h1 className="text-2xl font-bold mb-2">STEM FOR SOCIETY</h1>
+              <h1 className="text-2xl font-bold mb-2">ASCENDERA</h1>
               <p className="text-sm">
                 {subtitle || "Join us to Innovate, Incubate and Impact!"}
               </p>

@@ -11,9 +11,9 @@ export default function PartnerCollaboration() {
   const [type, setType] = useState('')
   const [interest, setInterest] = useState('')
   usePageMeta({
-    title: 'Partner With Us | STEM for Society',
+    title: 'Partner With Us | Ascendera',
     description:
-      'Educational institutions, startups, corporates and innovation centres: partner with STEM for Society to create learning opportunities and empower the next generation.',
+      'Educational institutions, startups, corporates and innovation centres: partner with Ascendera to create learning opportunities and empower the next generation.',
   })
 
   return (
