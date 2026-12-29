@@ -21,6 +21,15 @@ body {
 	overflow-x: hidden;
 }
 
+/*
+ * The policy pages keep their contents list on screen while you scroll (position: sticky). "hidden" above turns
+ * <body> into a scroll box of its own, which stops sticky from working; "clip" hides sideways overflow the same way
+ * without that. Limited to pages that contain the policy layout so nothing else changes.
+ */
+body:has(.policy-layout) {
+	overflow-x: clip;
+}
+
 #root {
 	margin: 0;
 	padding: 0;

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Reveal } from "@/sfs/components/ui/Reveal";
+import { PolicyLayout, type PolicySection } from "@/sfs/components/page/PolicyLayout";
 import { PageFrame, PageHero } from "@/sfs/components/page/PageFrame";
 import { headerImages } from "@/sfs/data/headerImages";
 import { contact } from "@/sfs/data/content";
@@ -13,7 +13,7 @@ import { contact } from "@/sfs/data/content";
 const LAST_UPDATED = "15 December 2026";
 
 const PrivacyPolicy: React.FC = () => {
-  const sections: { title: string; content: React.ReactNode }[] = [
+  const sections: PolicySection[] = [
     {
       title: "1. Who we are",
       content: (
@@ -213,24 +213,18 @@ const PrivacyPolicy: React.FC = () => {
     <PageFrame>
       <PageHero background={headerImages.privacy} title="Privacy Policy" description={`Ascendera | Last updated: ${LAST_UPDATED}`} />
 
-      <section className="section" aria-label="Privacy Policy">
-        <div className="container-x">
-          <div className="mx-auto max-w-3xl leading-relaxed">
-            <p className="t-lead mb-10 text-ink/80">
-              This policy explains what personal data Ascendera collects when you use our website and learning platform, why
-              we collect it, who we share it with and the choices you have. By using the site you agree to this policy and to
-              our <Link to="/terms-condition" className="font-medium text-deep underline underline-offset-2">Terms and Conditions</Link>.
-            </p>
-
-            {sections.map((section) => (
-              <Reveal as="section" key={section.title} className="border-t border-tint py-8">
-                <h2 className="t-heading mb-3">{section.title}</h2>
-                <div className="t-body text-ink/75 [&_li+li]:mt-2 [&_ul]:list-disc [&_ul]:pl-6">{section.content}</div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PolicyLayout
+        label="Privacy Policy"
+        current="privacy"
+        sections={sections}
+        intro={
+          <p className="t-lead mb-10 text-ink/80">
+            This policy explains what personal data Ascendera collects when you use our website and learning platform, why
+            we collect it, who we share it with and the choices you have. By using the site you agree to this policy and to
+            our <Link to="/terms-condition" className="font-medium text-deep underline underline-offset-2">Terms and Conditions</Link>.
+          </p>
+        }
+      />
     </PageFrame>
   );
 };

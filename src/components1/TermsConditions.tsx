@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Reveal } from "@/sfs/components/ui/Reveal";
+import { PolicyLayout, type PolicySection } from "@/sfs/components/page/PolicyLayout";
 import { PageFrame, PageHero } from "@/sfs/components/page/PageFrame";
 import { headerImages } from "@/sfs/data/headerImages";
 import { contact } from "@/sfs/data/content";
@@ -15,7 +15,7 @@ const LAST_UPDATED = "15 December 2026";
 const link = "font-medium text-deep underline underline-offset-2";
 
 const TermsConditions: React.FC = () => {
-  const sections: { title: string; content: React.ReactNode }[] = [
+  const sections: PolicySection[] = [
     {
       title: "1. About these terms",
       content: (
@@ -201,18 +201,11 @@ const TermsConditions: React.FC = () => {
     <PageFrame>
       <PageHero background={headerImages.terms} title="Terms & Conditions" description={`Ascendera | Last updated: ${LAST_UPDATED}`} />
 
-      <section className="section" aria-label="Terms & Conditions">
-        <div className="container-x">
-          <div className="mx-auto max-w-3xl leading-relaxed">
-            {sections.map((section) => (
-              <Reveal as="section" key={section.title} className="border-t border-tint py-8">
-                <h2 className="t-heading mb-3">{section.title}</h2>
-                <div className="t-body text-ink/75 [&_li+li]:mt-2 [&_ul]:list-disc [&_ul]:pl-6">{section.content}</div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PolicyLayout
+        label="Terms & Conditions"
+        current="terms"
+        sections={sections}
+      />
     </PageFrame>
   );
 };
