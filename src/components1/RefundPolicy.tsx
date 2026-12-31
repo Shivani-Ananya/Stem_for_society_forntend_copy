@@ -95,7 +95,7 @@ const RefundPolicy: React.FC = () => {
       content: (
         <>
           <p className="mb-2">
-            Email: info@stemforsociety.org
+            Email: info@ascendera.in
           </p>
           <ul className="list-disc pl-6 space-y-2">
             <li>Include name, phone number, registration ID, and reason</li>
