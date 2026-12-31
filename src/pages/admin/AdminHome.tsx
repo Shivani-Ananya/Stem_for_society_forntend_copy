@@ -1,4 +1,5 @@
-import { Paper, Skeleton, Text } from "@mantine/core";
+import { Skeleton } from "@mantine/core";
+import { PageFrame, Panel } from "../../components/dashboard/PageFrame";
 import { cn } from "../../lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { AxiosError } from "axios";
@@ -223,103 +224,106 @@ export default function AdminHome() {
     },
   ];
 
+  // Pending approvals and new enquiries are in the to-do list above the
+  // totals, so they are not repeated as figures.
+  const figures = stats.filter(
+    (stat) => !stat.links && stat.link !== DASHBOARD_LINKS.institutions,
+  );
+  const todo = [
+    {
+      label: "Partners waiting for approval",
+      count: pendingPartnersCount,
+      to: "/admin/partners?status=pending",
+      loading: partnersLoading,
+    },
+    {
+      label: "Courses waiting for approval",
+      count: pendingCoursesCount,
+      to: "/admin/trainings?status=pending",
+      loading: trainingsLoading,
+    },
+    {
+      label: "New institution enquiries",
+      count: newInquiriesCount,
+      to: DASHBOARD_LINKS.institutions,
+      loading: inquiriesLoading,
+    },
+  ];
+
   return (
-    <div className="w-full max-w-7xl mx-auto p-3 sm:p-6 space-y-6">
-      {/* Welcome Section */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl shadow-lg p-8 text-white">
-        <Text size="xl" fw={600} className="mb-2">
-          Welcome to Admin Dashboard
-        </Text>
-        <Text size="sm" className="opacity-90">
-          Manage your platform, review applications, and monitor activity from
-          here.
-        </Text>
-      </div>
-
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {stats.map((stat) => {
-          const Icon = stat.icon;
-          const colorClasses = {
-            blue: "bg-blue-50 text-blue-600",
-            green: "bg-green-50 text-green-600",
-            purple: "bg-purple-50 text-purple-600",
-            orange: "bg-orange-50 text-orange-600",
-            pink: "bg-pink-50 text-pink-600",
-            teal: "bg-teal-50 text-teal-600",
-          };
-
-          const content = (
-            <Paper
-              p="lg"
-              withBorder
-              className={cn(
-                "rounded-xl transition-all duration-200",
-                stat.link !== "#"
-                  ? "hover:shadow-lg cursor-pointer hover:scale-[1.02]"
-                  : "cursor-default",
-              )}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex-1">
-                  <Text
-                    size="xs"
-                    c="dimmed"
-                    className="uppercase tracking-wide mb-1"
+    <PageFrame
+      title="Dashboard"
+      description="What is waiting for you first, then how the platform is doing."
+    >
+      {/* What needs doing: each row opens the list already filtered. */}
+      <Panel
+        title="Needs your attention"
+        description="Open a row to see the list, already filtered."
+        bodyClassName="p-0"
+      >
+        <ul className="divide-y divide-gray-100">
+          {todo.map((item) => (
+            <li key={item.label}>
+              <Link
+                to={item.to}
+                className="group flex items-center justify-between gap-4 px-4 py-3.5 transition-colors duration-150 hover:bg-surface/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-deep sm:px-5"
+              >
+                <span className="text-sm text-ink">{item.label}</span>
+                {item.loading ? (
+                  <Skeleton height={24} width={40} />
+                ) : (
+                  <span
+                    className={cn(
+                      "min-w-[2.5rem] rounded-full px-2.5 py-0.5 text-center text-sm font-semibold tabular-nums",
+                      item.count > 0
+                        ? "bg-gold/20 text-ink"
+                        : "bg-gray-100 text-gray-500",
+                    )}
                   >
-                    {stat.label}
-                  </Text>
-                  {stat.loading ? (
-                    <Skeleton height={32} width={80} />
-                  ) : (
-                    <Text size="2xl" fw={700} className="text-gray-900">
-                      {stat.value}
-                    </Text>
-                  )}
-                  {stat.links && !stat.loading && (
-                    <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1">
-                      {stat.links.map((l) => (
-                        <Link
-                          key={l.to}
-                          to={l.to}
-                          className="text-xs font-medium text-blue-600 hover:underline"
-                        >
-                          {l.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-                <div
-                  className={`p-3 rounded-lg flex-shrink-0 ${colorClasses[stat.color]}`}
-                >
-                  <Icon size={24} />
-                </div>
-              </div>
-            </Paper>
-          );
+                    {item.count.toLocaleString()}
+                  </span>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Panel>
 
-          return stat.link !== "#" ? (
-            <Link key={stat.label} to={stat.link}>
-              {content}
+      {/* Totals: each opens its list. */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {figures.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Link
+              key={stat.label}
+              to={stat.link}
+              className="rounded-card border border-gray-200 bg-white p-4 transition-colors duration-150 hover:border-deep/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep sm:p-5"
+            >
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <Icon size={16} className="text-deep" aria-hidden />
+                {stat.label}
+              </div>
+              {stat.loading ? (
+                <Skeleton height={32} width={72} mt={8} />
+              ) : (
+                <p className="mt-2 text-2xl font-bold text-ink tabular-nums">
+                  {stat.value}
+                </p>
+              )}
             </Link>
-          ) : (
-            <div key={stat.label}>{content}</div>
           );
         })}
       </div>
 
       {/* Metrics */}
-      <section className="space-y-4" aria-labelledby="admin-metrics-heading">
-        <Text
+      <section className="space-y-3" aria-labelledby="admin-metrics-heading">
+        <h2
           id="admin-metrics-heading"
-          size="lg"
-          fw={600}
-          className="text-gray-900"
+          className="text-lg font-semibold text-ink"
         >
           Metrics
-        </Text>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        </h2>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <InstitutionInquiryMetrics
             summary={inquirySummary}
             loading={inquiriesLoading}
@@ -355,68 +359,38 @@ export default function AdminHome() {
         </div>
       </section>
 
-      {/* Quick Actions */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Paper p="lg" withBorder className="rounded-xl">
-          <Text size="lg" fw={600} className="mb-4 text-gray-900">
-            Quick Actions
-          </Text>
-          <div className="space-y-3">
+      <Panel title="Quick actions" bodyClassName="p-2">
+        <div className="grid gap-1 sm:grid-cols-3">
+          {[
+            {
+              to: "/admin/applications",
+              title: "Review pending applications",
+              hint: "Check and approve new applications",
+            },
+            {
+              to: "/admin/trainings",
+              title: "Manage trainings",
+              hint: "View and approve training courses",
+            },
+            {
+              to: "/admin/blogs",
+              title: "Review blog posts",
+              hint: "Approve or reject blog submissions",
+            },
+          ].map((action) => (
             <Link
-              to="/admin/applications"
-              className="block p-3 rounded-lg hover:bg-gray-50 transition-colors"
+              key={action.to}
+              to={action.to}
+              className="block rounded-md p-3 transition-colors duration-150 hover:bg-surface/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-deep"
             >
-              <Text size="sm" fw={500} className="text-gray-900">
-                Review Pending Applications
-              </Text>
-              <Text size="xs" c="dimmed" className="text-gray-500">
-                Check and approve new applications
-              </Text>
+              <span className="block text-sm font-medium text-ink">
+                {action.title}
+              </span>
+              <span className="block text-xs text-gray-500">{action.hint}</span>
             </Link>
-            <Link
-              to="/admin/trainings"
-              className="block p-3 rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              <Text size="sm" fw={500} className="text-gray-900">
-                Manage Trainings
-              </Text>
-              <Text size="xs" c="dimmed" className="text-gray-500">
-                View and approve training courses
-              </Text>
-            </Link>
-            <Link
-              to="/admin/blogs"
-              className="block p-3 rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              <Text size="sm" fw={500} className="text-gray-900">
-                Review Blog Posts
-              </Text>
-              <Text size="xs" c="dimmed" className="text-gray-500">
-                Approve or reject blog submissions
-              </Text>
-            </Link>
-          </div>
-        </Paper>
-
-        <Paper p="lg" withBorder className="rounded-xl">
-          <Text size="lg" fw={600} className="mb-4 text-gray-900">
-            Recent Activity
-          </Text>
-          <div className="space-y-3">
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-gray-50">
-              <div className="h-2 w-2 rounded-full bg-blue-500" />
-              <div className="flex-1">
-                <Text size="sm" className="text-gray-900">
-                  No recent activity
-                </Text>
-                <Text size="xs" c="dimmed" className="text-gray-500">
-                  Activity will appear here
-                </Text>
-              </div>
-            </div>
-          </div>
-        </Paper>
-      </div>
-    </div>
+          ))}
+        </div>
+      </Panel>
+    </PageFrame>
   );
 }

@@ -1,47 +1,16 @@
 import RouteErrorBoundary from "../components/error/RouteErrorBoundary";
-import { Tabs } from "@mantine/core";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 
 /**
  * The paid Individual service and the Basics/Premium institution plans are
- * retired. Institution enquiries now live under Inquiries; Applications is
- * Campus Ambassador only.
+ * retired. Institution enquiries now live under Institutions; Applications is
+ * Campus Ambassador only, so the page draws its own heading and there is no
+ * tab strip with a single tab in it.
  */
-const tabs = [{ url: "/admin/applications", title: "Campus Ambassador" }];
-
 export default function AdminApplicationsLayout() {
-  const navigate = useNavigate();
-
   return (
-    <div className="p-3 w-full">
-      <div className="p-4 space-y-3 h-full">
-        <h4 className="text-3xl font-semibold">Applications</h4>
-        <p className="text-gray-700">
-          Contains all applications for ASCENDERA programs
-        </p>
-      </div>
-      <Tabs onChange={(url) => navigate(url!)}>
-        <Tabs.List>
-          {tabs.map((tab) => (
-            <Tabs.Tab key={tab.url} value={tab.url}>
-              <NavLink
-                to={tab.url}
-                end
-                className={({ isActive }) =>
-                  isActive ? `font-semibold text-blue-600` : ""
-                }
-              >
-                {tab.title}
-              </NavLink>
-            </Tabs.Tab>
-          ))}
-        </Tabs.List>
-        <div className="flex w-full justify-center items-center">
-          <RouteErrorBoundary>
-            <Outlet />
-          </RouteErrorBoundary>
-        </div>
-      </Tabs>
-    </div>
+    <RouteErrorBoundary>
+      <Outlet />
+    </RouteErrorBoundary>
   );
 }

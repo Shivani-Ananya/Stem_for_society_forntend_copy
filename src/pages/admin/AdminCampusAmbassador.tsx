@@ -7,6 +7,15 @@ import { useNavigate } from "react-router-dom";
 import Errorbox from "../../components/Errorbox";
 import Loading from "../../components/Loading";
 import Table from "../../components/Table";
+import DeleteButton from "../../components/admin/DeleteButton";
+import ExportButton from "../../components/admin/ExportButton";
+import {
+  ListCount,
+  PageFrame,
+  Panel,
+  Toolbar,
+} from "../../components/dashboard/PageFrame";
+import { LIST_TABLE_CLASSES } from "../../components/dashboard/shared";
 import { api } from "../../lib/api";
 import { GenericError, GenericResponse } from "../../lib/types";
 import { formatDate, mutationErrorHandler } from "../../lib/utils";
@@ -78,57 +87,57 @@ export default function AdminCampusAmbassador() {
   }
 
   return (
-    <div className="w-full max-w-7xl mx-auto p-6 space-y-6">
-      <div className="bg-white rounded-xl shadow-sm p-6">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-1">
-              Campus Ambassador Applications
-            </h1>
-            <Text size="sm" c="dimmed" className="text-gray-500">
-              Review campus ambassador program applications
-            </Text>
-          </div>
-          <Input
-            leftSection={<Search size={18} />}
-            radius="md"
-            placeholder="Search applications..."
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full sm:w-80"
-            classNames={{
-              input: "h-10",
-            }}
-          />
-        </div>
-        {!data ? (
-          <Errorbox message="Cannot get data due to some unknown error" />
-        ) : (
-          <div className="overflow-x-auto rounded-lg border border-gray-200">
+    <PageFrame
+      title="Applications"
+      description="Students who applied to be campus ambassadors. Open one to read the full application."
+      actions={<ExportButton dataset="campus-ambassadors" />}
+    >
+      {!data ? (
+        <Errorbox message="Cannot get data due to some unknown error" />
+      ) : (
+        <Panel bodyClassName="p-0">
+          <Toolbar>
+            <Input
+              leftSection={<Search size={18} aria-hidden />}
+              radius="md"
+              placeholder="Search by name, email or mobile"
+              aria-label="Search applications"
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full sm:w-80"
+              classNames={{
+                input: "h-10",
+              }}
+            />
+            <ListCount
+              shown={filteredCampusAmbassador.length}
+              total={data.data.length}
+              noun="applications"
+            />
+          </Toolbar>
+          <div className="overflow-x-auto">
             <Table
               headers={[
-                { render: "S.No", className: "w-[6%] text-left pl-4" },
+                { render: "#", className: "w-12 text-left pl-5" },
                 { render: "Name", className: "text-left" },
                 { render: "Email", className: "text-left" },
                 { render: "Mobile", className: "text-left" },
-                { render: "Registered On", className: "text-left" },
-                { render: "Actions", className: "w-[12%] text-center" },
+                { render: "Applied on", className: "text-left" },
+                { render: "Actions", className: "w-40 text-right pr-5" },
               ]}
-              classNames={{
-                root: "bg-white",
-                header: "bg-gray-50",
-                body: "divide-y divide-gray-100",
-                row: "hover:bg-gray-50 transition-colors",
-              }}
+              classNames={LIST_TABLE_CLASSES}
+              emptyMessage={
+                data.data.length === 0
+                  ? "No applications yet"
+                  : "No applications match this search"
+              }
               rows={filteredCampusAmbassador.map((r, i) => ({
                 id: r.id,
                 cells: [
                   {
-                    render: (
-                      <span className="text-gray-600 font-medium">{i + 1}</span>
-                    ),
-                    className: "text-left pl-4",
+                    render: <span className="text-gray-500">{i + 1}</span>,
+                    className: "text-left pl-5",
                   },
                   {
                     render: (
@@ -160,23 +169,31 @@ export default function AdminCampusAmbassador() {
                   },
                   {
                     render: (
-                      <Button
-                        size="xs"
-                        variant="light"
-                        radius="md"
-                        onClick={() => setActiveAmbId(r.id)}
-                      >
-                        View Details
-                      </Button>
+                      <div className="flex items-center justify-end gap-1">
+                        <Button
+                          size="xs"
+                          variant="light"
+                          radius="md"
+                          onClick={() => setActiveAmbId(r.id)}
+                        >
+                          View
+                        </Button>
+                        <DeleteButton
+                          kind="applications/ca"
+                          id={r.id}
+                          name={`${r.firstName} ${r.lastName ?? ""}`.trim()}
+                          noun="application"
+                        />
+                      </div>
                     ),
-                    className: "text-center",
+                    className: "text-right pr-5",
                   },
                 ],
               }))}
             />
           </div>
-        )}
-      </div>
+        </Panel>
+      )}
       <Modal
         size="xl"
         centered
@@ -230,10 +247,7 @@ export default function AdminCampusAmbassador() {
                     label="College Name"
                     value={currentAmb.collegeName}
                   />
-                  <LabelAndValue
-                    label="City"
-                    value={currentAmb.collegeCity}
-                  />
+                  <LabelAndValue label="City" value={currentAmb.collegeCity} />
                   <LabelAndValue
                     label="Year"
                     value={currentAmb.yearInCollege || "N/A"}
@@ -254,6 +268,6 @@ export default function AdminCampusAmbassador() {
           );
         })()}
       </Modal>
-    </div>
+    </PageFrame>
   );
 }

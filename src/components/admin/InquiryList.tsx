@@ -22,6 +22,10 @@ import {
 import Errorbox from "../Errorbox";
 import Loading from "../Loading";
 import Table from "../Table";
+import DeleteButton from "./DeleteButton";
+import ExportButton from "./ExportButton";
+import { PageFrame } from "../dashboard/PageFrame";
+import { LIST_TABLE_CLASSES } from "../dashboard/shared";
 import {
   useInquiries,
   useInquiryOwners,
@@ -481,14 +485,9 @@ export default function InquiryList({
                 { render: "Status", className: "text-left" },
                 { render: "Owner", className: "text-left" },
                 { render: "Follow-up", className: "text-left" },
-                { render: "Actions", className: "text-center" },
+                { render: "Actions", className: "w-36 text-right pr-5" },
               ]}
-              classNames={{
-                root: "bg-white",
-                header: "bg-gray-50",
-                body: "divide-y divide-gray-100",
-                row: "hover:bg-gray-50 transition-colors",
-              }}
+              classNames={LIST_TABLE_CLASSES}
               rows={rows.map((r) => {
                 const href = inquiryDetailPath(r.id);
                 const primary = r.name || r.organisationName || r.email;
@@ -589,18 +588,27 @@ export default function InquiryList({
                     },
                     {
                       render: (
-                        <Button
-                          component={Link}
-                          to={href}
-                          state={listState}
-                          size="xs"
-                          variant="light"
-                          radius="md"
-                        >
-                          View Details
-                        </Button>
+                        <div className="flex items-center justify-end gap-1">
+                          <Button
+                            component={Link}
+                            to={href}
+                            state={listState}
+                            size="xs"
+                            variant="light"
+                            radius="md"
+                          >
+                            View
+                          </Button>
+                          <DeleteButton
+                            kind="inquiries"
+                            id={r.id}
+                            name={primary}
+                            noun="enquiry"
+                            consequence="Its notes and history go with it."
+                          />
+                        </div>
                       ),
-                      className: "text-center",
+                      className: "text-right pr-5",
                     },
                   ],
                 };
@@ -640,21 +648,31 @@ export default function InquiryList({
 
   const heading = HEADINGS[kind];
   return (
-    <div className="w-full max-w-7xl mx-auto p-3 sm:p-6 space-y-6">
-      <div className="bg-white rounded-xl shadow-sm p-3 sm:p-6 space-y-6">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-1">
-              {heading.title}
-            </h1>
-            <Text size="sm" c="dimmed" className="text-gray-500">
-              {heading.subtitle}
-            </Text>
-          </div>
-          {searchBox}
-        </div>
-        {body}
-      </div>
-    </div>
+    <PageFrame
+      title={heading.title}
+      description={heading.subtitle}
+      actions={
+        kind === "institution" ? (
+          <ExportButton
+            options={[
+              { dataset: "inquiries", label: "Enquiries (this list)" },
+              {
+                dataset: "institution-registrations",
+                label: "Older individual and institution registrations",
+              },
+              {
+                dataset: "institution-plans",
+                label: "Older school plan requests",
+              },
+            ]}
+          />
+        ) : (
+          <ExportButton dataset="inquiries" />
+        )
+      }
+    >
+      <div className="flex justify-end">{searchBox}</div>
+      <div className="space-y-5">{body}</div>
+    </PageFrame>
   );
 }

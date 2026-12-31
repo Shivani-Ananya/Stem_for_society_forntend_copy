@@ -44,6 +44,7 @@ import {
   InquiryUpdateBody,
   isInquiryStatus,
 } from "../../types/inquiry";
+import DeleteButton from "../../components/admin/DeleteButton";
 
 function planTitle(plan: InquiryPlan | null): string | null {
   const title = inquiryPlanTitle(plan);
@@ -421,6 +422,22 @@ export default function AdminInquiryDetails() {
             </Text>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <DeleteButton
+              kind="inquiries"
+              id={inquiry.id}
+              name={title}
+              noun="enquiry"
+              variant="button"
+              consequence="Its notes and history go with it."
+              onDeleted={() =>
+                navigate(
+                  inquiry.kind === "institution"
+                    ? "/admin/institutions"
+                    : "/admin/partners?tab=registrations",
+                  { replace: true },
+                )
+              }
+            />
             <Badge
               variant="light"
               size="lg"
