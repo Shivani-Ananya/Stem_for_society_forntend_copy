@@ -13,6 +13,7 @@ import { api, queryClient } from "../../lib/api";
 import { GenericError, GenericResponse } from "../../lib/types";
 import { mutationErrorHandler } from "../../lib/utils";
 import { Blog } from "../BlogListing";
+import DeleteButton from "../../components/admin/DeleteButton";
 
 export type AdminBlogDetails = Blog & {
   approvedBy: string | null;
@@ -101,6 +102,14 @@ export default function AdminBlogSpotlight() {
                 approved but never turned down - and a rejection was
                 indistinguishable from "not reviewed yet" once made. */}
             <div className="flex items-center gap-3">
+              <DeleteButton
+                kind="blogs"
+                id={blog.id}
+                name={blog.title}
+                noun="blog post"
+                variant="button"
+                onDeleted={() => navigate("/admin/blogs", { replace: true })}
+              />
               {blog.approvedBy ? (
                 <Badge color="green" variant="light" size="lg">
                   Approved
@@ -162,7 +171,11 @@ export default function AdminBlogSpotlight() {
                 </h3>
                 <div className="space-y-3">
                   <div>
-                    <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="uppercase tracking-wide"
+                    >
                       Name
                     </Text>
                     <Text size="sm" fw={500} className="text-gray-900">
@@ -170,7 +183,11 @@ export default function AdminBlogSpotlight() {
                     </Text>
                   </div>
                   <div>
-                    <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="uppercase tracking-wide"
+                    >
                       Email
                     </Text>
                     <Text size="sm" fw={500} className="text-gray-900">
@@ -178,7 +195,11 @@ export default function AdminBlogSpotlight() {
                     </Text>
                   </div>
                   <div>
-                    <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="uppercase tracking-wide"
+                    >
                       Mobile
                     </Text>
                     <Text size="sm" fw={500} className="text-gray-900">
@@ -187,7 +208,11 @@ export default function AdminBlogSpotlight() {
                   </div>
                   {safeHref(blog.blogAuthor.linkedin) && (
                     <div>
-                      <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                      <Text
+                        size="xs"
+                        c="dimmed"
+                        className="uppercase tracking-wide"
+                      >
                         LinkedIn
                       </Text>
                       <a
@@ -202,7 +227,11 @@ export default function AdminBlogSpotlight() {
                   )}
                   {blog.references && blog.references.length > 0 && (
                     <div>
-                      <Text size="xs" c="dimmed" className="uppercase tracking-wide mb-2">
+                      <Text
+                        size="xs"
+                        c="dimmed"
+                        className="uppercase tracking-wide mb-2"
+                      >
                         References
                       </Text>
                       <div className="space-y-1">

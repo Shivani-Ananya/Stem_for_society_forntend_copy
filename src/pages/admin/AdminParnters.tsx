@@ -1,4 +1,13 @@
-import { Badge, Button, Input, Select, Tabs, Text } from "@mantine/core";
+import { Badge, Button, Input, Select, Tabs } from "@mantine/core";
+import DeleteButton from "../../components/admin/DeleteButton";
+import ExportButton from "../../components/admin/ExportButton";
+import {
+  ListCount,
+  PageFrame,
+  Panel,
+  Toolbar,
+} from "../../components/dashboard/PageFrame";
+import { LIST_TABLE_CLASSES } from "../../components/dashboard/shared";
 import { useQuery } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useEffect, useMemo, useState } from "react";
@@ -97,17 +106,21 @@ export default function AdminPartners() {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto p-3 sm:p-6 space-y-6">
-      <div className="bg-white rounded-xl shadow-sm p-3 sm:p-6 space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-1">Partners</h1>
-          <Text size="sm" c="dimmed" className="text-gray-500">
-            {tab === "registered"
-              ? "Manage partner instructors and institutions"
-              : "Registrations from the Partner With Us page"}
-          </Text>
-        </div>
-
+    <PageFrame
+      title="Partners"
+      description={
+        tab === "registered"
+          ? "Trainers and institutions who run courses. Approve new ones here; a partner can be deleted once they have no courses."
+          : "Registrations from the Partner With Us page, waiting for a call back."
+      }
+      actions={
+        <ExportButton
+          dataset={tab === "registered" ? "partners" : "inquiries"}
+          label={tab === "registered" ? "Export partners" : "Export enquiries"}
+        />
+      }
+    >
+      <div className="space-y-5">
         <Tabs value={tab} onChange={setTab}>
           <Tabs.List>
             <Tabs.Tab value="registered">Registered partners</Tabs.Tab>
@@ -120,14 +133,16 @@ export default function AdminPartners() {
         {tab === "registered" ? (
           <RegisteredPartners />
         ) : (
-          <InquiryList
-            kind="partner"
-            embedded
-            paramPrefix={PARTNER_REGISTRATIONS_PARAM_PREFIX}
-          />
+          <Panel>
+            <InquiryList
+              kind="partner"
+              embedded
+              paramPrefix={PARTNER_REGISTRATIONS_PARAM_PREFIX}
+            />
+          </Panel>
         )}
       </div>
-    </div>
+    </PageFrame>
   );
 }
 
@@ -190,121 +205,147 @@ function RegisteredPartners() {
   }
 
   return (
-    <div>
-      <div className="flex flex-col sm:flex-row justify-end items-start sm:items-center gap-4 mb-6">
-        <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-          <Select
-            aria-label="Filter by status"
-            placeholder="All statuses"
-            data={STATUS_FILTER_OPTIONS}
-            value={statusFilter}
-            onChange={setStatusFilter}
-            clearable
-            radius="md"
-            className="w-full sm:w-44"
-            classNames={{
-              input: "h-10",
-            }}
-          />
-          <Input
-            leftSection={<Search size={18} />}
-            placeholder="Search partners..."
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            radius="md"
-            className="w-full sm:w-80"
-            classNames={{
-              input: "h-10",
-            }}
-          />
-        </div>
-      </div>
+    <>
       {!data ? (
         <Errorbox message="Cannot get data due to some unknown error" />
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-gray-200">
-          <Table
-            headers={[
-              { render: "S.No", className: "w-[6%] text-left pl-4" },
-              { render: "Name", className: "text-left" },
-              { render: "Email", className: "text-left" },
-              { render: "Mobile", className: "text-left" },
-              { render: "Institution", className: "text-left" },
-              { render: "Status", className: "text-center" },
-              { render: "Actions", className: "w-[12%] text-center" },
-            ]}
-            classNames={{
-              root: "bg-white",
-              header: "bg-gray-50",
-              body: "divide-y divide-gray-100",
-              row: "hover:bg-gray-50 transition-colors",
-            }}
-            emptyMessage={
-              data.data.length === 0
-                ? "No partners yet"
-                : "No partners match these filters"
-            }
-            rows={filteredPartners.map((r, i) => ({
-              id: r.id,
-              cells: [
-                {
-                  render: (
-                    <span className="text-gray-600 font-medium">{i + 1}</span>
-                  ),
-                  className: "text-left pl-4",
-                },
-                {
-                  render: (
-                    <span className="font-medium text-gray-900">
-                      {r.firstName + " " + (r.lastName ?? "")}
-                    </span>
-                  ),
-                  className: "text-left",
-                },
-                {
-                  render: (
-                    <span className="text-gray-700 text-sm">{r.email}</span>
-                  ),
-                  className: "text-left",
-                },
-                {
-                  render: (
-                    <span className="text-gray-700 text-sm">{r.mobile}</span>
-                  ),
-                  className: "text-left",
-                },
-                {
-                  render: r.institutionName ? (
-                    <span className="text-gray-700 text-sm">
-                      {r.institutionName}
-                    </span>
-                  ) : (
-                    <Badge variant="light" color="blue" size="sm">
-                      Individual
-                    </Badge>
-                  ),
-                  className: "text-left",
-                },
-                {
-                  render: <ApprovalBadge record={r} />,
-                  className: "text-center",
-                },
-                {
-                  render: (
-                    <Link to={`/admin/partners/${r.id}`}>
-                      <Button size="xs" variant="light" radius="md">
-                        View
-                      </Button>
-                    </Link>
-                  ),
-                  className: "text-center",
-                },
-              ],
-            }))}
-          />
-        </div>
+        <Panel bodyClassName="p-0">
+          <Toolbar>
+            <Input
+              leftSection={<Search size={18} aria-hidden />}
+              placeholder="Name, email, mobile or institution"
+              aria-label="Search partners"
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              radius="md"
+              className="w-full sm:w-80"
+              classNames={{
+                input: "h-10",
+              }}
+            />
+            <Select
+              aria-label="Filter by status"
+              placeholder="All statuses"
+              data={STATUS_FILTER_OPTIONS}
+              value={statusFilter}
+              onChange={setStatusFilter}
+              clearable
+              radius="md"
+              className="w-full sm:w-44"
+              classNames={{
+                input: "h-10",
+              }}
+            />
+            <ListCount
+              shown={filteredPartners.length}
+              total={data.data.length}
+              noun="partners"
+            />
+          </Toolbar>
+          <div className="overflow-x-auto">
+            <Table
+              headers={[
+                { render: "#", className: "w-12 text-left pl-5" },
+                { render: "Name", className: "text-left" },
+                { render: "Email", className: "text-left" },
+                { render: "Mobile", className: "text-left" },
+                { render: "Institution", className: "text-left" },
+                { render: "Courses", className: "text-center" },
+                { render: "Status", className: "text-center" },
+                { render: "Actions", className: "w-36 text-right pr-5" },
+              ]}
+              classNames={LIST_TABLE_CLASSES}
+              emptyMessage={
+                data.data.length === 0
+                  ? "No partners yet"
+                  : "No partners match these filters"
+              }
+              rows={filteredPartners.map((r, i) => {
+                const name = `${r.firstName} ${r.lastName ?? ""}`.trim();
+                const courses = r.trainings?.length ?? 0;
+                return {
+                  id: r.id,
+                  cells: [
+                    {
+                      render: <span className="text-gray-500">{i + 1}</span>,
+                      className: "text-left pl-5",
+                    },
+                    {
+                      render: (
+                        <Link
+                          to={`/admin/partners/${r.id}`}
+                          className="rounded-sm font-medium text-ink hover:text-deep hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-deep"
+                        >
+                          {name}
+                        </Link>
+                      ),
+                      className: "text-left",
+                    },
+                    {
+                      render: <span className="text-gray-700">{r.email}</span>,
+                      className: "text-left",
+                    },
+                    {
+                      render: <span className="text-gray-700">{r.mobile}</span>,
+                      className: "text-left",
+                    },
+                    {
+                      render: r.institutionName ? (
+                        <span className="text-gray-700">
+                          {r.institutionName}
+                        </span>
+                      ) : (
+                        <Badge variant="light" color="blue" size="sm">
+                          Individual
+                        </Badge>
+                      ),
+                      className: "text-left",
+                    },
+                    {
+                      render: (
+                        <span className="font-semibold text-ink">
+                          {courses}
+                        </span>
+                      ),
+                      className: "text-center",
+                    },
+                    {
+                      render: <ApprovalBadge record={r} />,
+                      className: "text-center",
+                    },
+                    {
+                      render: (
+                        <div className="flex items-center justify-end gap-1">
+                          <Button
+                            component={Link}
+                            to={`/admin/partners/${r.id}`}
+                            size="xs"
+                            variant="light"
+                            radius="md"
+                          >
+                            View
+                          </Button>
+                          {courses === 0 && (
+                            <DeleteButton
+                              kind="partners"
+                              id={r.id}
+                              name={r.institutionName || name}
+                              noun="partner"
+                              consequence="Their bank details go too. Partners who have been paid out cannot be deleted."
+                            />
+                          )}
+                        </div>
+                      ),
+                      className: "text-right pr-5",
+                    },
+                  ],
+                };
+              })}
+            />
+          </div>
+        </Panel>
       )}
-    </div>
+    </>
   );
 }

@@ -1,4 +1,4 @@
-import { Badge, Button, Input, Pill, Text } from "@mantine/core";
+import { Badge, Button, Input, Pill } from "@mantine/core";
 import { useQuery } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { Search } from "lucide-react";
@@ -7,6 +7,14 @@ import { Link, useNavigate } from "react-router-dom";
 import Errorbox from "../../components/Errorbox";
 import Loading from "../../components/Loading";
 import Table from "../../components/Table";
+import DeleteButton from "../../components/admin/DeleteButton";
+import {
+  ListCount,
+  PageFrame,
+  Panel,
+  Toolbar,
+} from "../../components/dashboard/PageFrame";
+import { LIST_TABLE_CLASSES } from "../../components/dashboard/shared";
 import { api } from "../../lib/api";
 import { GenericError, GenericResponse } from "../../lib/types";
 import { formatDate, mutationErrorHandler } from "../../lib/utils";
@@ -64,56 +72,57 @@ export default function AdminBlogs() {
   }
 
   return (
-    <div className="w-full max-w-7xl mx-auto p-3 sm:p-6 space-y-6">
-      <div className="bg-white rounded-xl shadow-sm p-3 sm:p-6">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-1">Blogs</h1>
-            <Text size="sm" c="dimmed" className="text-gray-500">
-              Review and manage blog submissions
-            </Text>
-          </div>
-          <Input
-            leftSection={<Search size={18} />}
-            placeholder="Search blogs..."
-            type="search"
-            value={search}
-            radius="md"
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full sm:w-80"
-            classNames={{
-              input: "h-10",
-            }}
-          />
-        </div>
-        {!data ? (
-          <Errorbox message="Cannot get data due to some unknown error" />
-        ) : (
-          <div className="overflow-x-auto rounded-lg border border-gray-200">
+    <PageFrame
+      title="Blogs"
+      description="Articles sent in for the website. Open one to read it and approve or reject it."
+    >
+      {!data ? (
+        <Errorbox message="Cannot get data due to some unknown error" />
+      ) : (
+        <Panel bodyClassName="p-0">
+          <Toolbar>
+            <Input
+              leftSection={<Search size={18} aria-hidden />}
+              placeholder="Search by title or author"
+              aria-label="Search blogs"
+              type="search"
+              value={search}
+              radius="md"
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full sm:w-80"
+              classNames={{
+                input: "h-10",
+              }}
+            />
+            <ListCount
+              shown={filteredBlogs.length}
+              total={data.data.length}
+              noun="posts"
+            />
+          </Toolbar>
+          <div className="overflow-x-auto">
             <Table
               headers={[
-                { render: "S.No", className: "w-[6%] text-left pl-4" },
-                { render: "Blog Title", className: "text-left" },
+                { render: "#", className: "w-12 text-left pl-5" },
+                { render: "Title", className: "text-left" },
                 { render: "Author", className: "text-left" },
                 { render: "References", className: "text-left" },
-                { render: "Created On", className: "text-left" },
+                { render: "Sent on", className: "text-left" },
                 { render: "Status", className: "text-center" },
-                { render: "Actions", className: "w-[12%] text-center" },
+                { render: "Actions", className: "w-36 text-right pr-5" },
               ]}
-              classNames={{
-                root: "bg-white",
-                header: "bg-gray-50",
-                body: "divide-y divide-gray-100",
-                row: "hover:bg-gray-50 transition-colors",
-              }}
+              classNames={LIST_TABLE_CLASSES}
+              emptyMessage={
+                data.data.length === 0
+                  ? "No blog posts yet"
+                  : "No blog posts match this search"
+              }
               rows={filteredBlogs.map((r, i) => ({
                 id: r.id,
                 cells: [
                   {
-                    render: (
-                      <span className="text-gray-600 font-medium">{i + 1}</span>
-                    ),
-                    className: "text-left pl-4",
+                    render: <span className="text-gray-500">{i + 1}</span>,
+                    className: "text-left pl-5",
                   },
                   {
                     render: (
@@ -181,20 +190,32 @@ export default function AdminBlogs() {
                   },
                   {
                     render: (
-                      <Link to={`/admin/blogs/${r.slug}`}>
-                        <Button size="xs" variant="light" radius="md">
+                      <div className="flex items-center justify-end gap-1">
+                        <Button
+                          component={Link}
+                          to={`/admin/blogs/${r.slug}`}
+                          size="xs"
+                          variant="light"
+                          radius="md"
+                        >
                           View
                         </Button>
-                      </Link>
+                        <DeleteButton
+                          kind="blogs"
+                          id={r.id}
+                          name={r.title}
+                          noun="blog post"
+                        />
+                      </div>
                     ),
-                    className: "text-center",
+                    className: "text-right pr-5",
                   },
                 ],
               }))}
             />
           </div>
-        )}
-      </div>
-    </div>
+        </Panel>
+      )}
+    </PageFrame>
   );
 }

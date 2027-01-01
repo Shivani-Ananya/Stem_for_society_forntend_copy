@@ -182,5 +182,5 @@ export const partners: readonly PartnerLogo[] = [
 export const contact = {
   address: '94 Kempegowda nagara, Herohalli, Bengaluru, Karnataka 560091',
   phone: '+918296155821',
-  email: 'info@stemforsociety.org',
+  email: 'info@ascendera.in',
 } as const

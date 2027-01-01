@@ -25,6 +25,7 @@ import { PartnerTraining } from "../partner/PartnerTrainings";
 import { AddressType } from "./AdminTrainingSpotlight";
 import { toast } from "react-toastify";
 import Table from "../../components/Table";
+import DeleteButton from "../../components/admin/DeleteButton";
 
 export type AdminPartnersDetailsType = {
   id: string;
@@ -88,24 +89,25 @@ function useAdminPartnersDetailsType(id: string) {
 }
 
 type PartnerDecision =
-  | { decision: "approve" }
-  | { decision: "deny"; reason?: string };
+  { decision: "approve" } | { decision: "deny"; reason?: string };
 
 function useAdminPartnerApproval(id?: string) {
   const navigate = useNavigate();
-  return useMutation<GenericResponse, AxiosError<GenericError>, PartnerDecision>(
-    {
-      mutationFn: async (data) =>
-        (await api("adminAuth").post(`/admin/partners/${id}/decision`, data))
-          .data,
-      onSuccess: (data) => {
-        toast.success(data.message);
-        queryClient.invalidateQueries({ queryKey: ["admin", "partners", id] });
-        queryClient.invalidateQueries({ queryKey: ["admin", "partners"] });
-      },
-      onError: (err) => mutationErrorHandler(err, navigate, "/admin/signin"),
+  return useMutation<
+    GenericResponse,
+    AxiosError<GenericError>,
+    PartnerDecision
+  >({
+    mutationFn: async (data) =>
+      (await api("adminAuth").post(`/admin/partners/${id}/decision`, data))
+        .data,
+    onSuccess: (data) => {
+      toast.success(data.message);
+      queryClient.invalidateQueries({ queryKey: ["admin", "partners", id] });
+      queryClient.invalidateQueries({ queryKey: ["admin", "partners"] });
     },
-  );
+    onError: (err) => mutationErrorHandler(err, navigate, "/admin/signin"),
+  });
 }
 
 function AdminPartnerDetails() {
@@ -161,6 +163,20 @@ function AdminPartnerDetails() {
             {partner && <ApprovalBadge record={partner} size="lg" />}
           </div>
           <div className="mt-4 sm:mt-0 flex flex-wrap gap-2">
+            {partner && (partner.trainings?.length ?? 0) === 0 && (
+              <DeleteButton
+                kind="partners"
+                id={partner.id}
+                name={
+                  partner.institutionName ||
+                  `${partner.firstName} ${partner.lastName ?? ""}`.trim()
+                }
+                noun="partner"
+                variant="button"
+                consequence="Their bank details go too. Partners who have been paid out cannot be deleted."
+                onDeleted={() => navigate("/admin/partners", { replace: true })}
+              />
+            )}
             {partner?.inquiryId && (
               <Link to={`/admin/inquiries/${partner.inquiryId}`}>
                 <Button
@@ -242,25 +258,33 @@ function AdminPartnerDetails() {
             </Text>
             <div className="space-y-3">
               <div>
-                <Text size="xs" c="dimmed">Full Name</Text>
+                <Text size="xs" c="dimmed">
+                  Full Name
+                </Text>
                 <Text size="lg" fw={600} className="text-gray-900">
                   {partner?.firstName + " " + (partner?.lastName ?? "")}
                 </Text>
               </div>
               <div>
-                <Text size="xs" c="dimmed">Email</Text>
+                <Text size="xs" c="dimmed">
+                  Email
+                </Text>
                 <Text size="sm" fw={500} className="text-gray-900">
                   {partner?.email}
                 </Text>
               </div>
               <div>
-                <Text size="xs" c="dimmed">Phone</Text>
+                <Text size="xs" c="dimmed">
+                  Phone
+                </Text>
                 <Text size="sm" fw={500} className="text-gray-900">
                   {partner?.mobile}
                 </Text>
               </div>
               <div>
-                <Text size="xs" c="dimmed">Joined On</Text>
+                <Text size="xs" c="dimmed">
+                  Joined On
+                </Text>
                 <Text size="sm" fw={500} className="text-gray-900">
                   {formatDate(partner?.createdAt ?? null)}
                 </Text>
@@ -274,18 +298,24 @@ function AdminPartnerDetails() {
             </Text>
             <div className="space-y-3">
               <div>
-                <Text size="xs" c="dimmed">Institution Name</Text>
+                <Text size="xs" c="dimmed">
+                  Institution Name
+                </Text>
                 <Text size="sm" fw={500} className="text-gray-900">
                   {partner?.institutionName || "Individual Partner"}
                 </Text>
               </div>
               <div>
-                <Text size="xs" c="dimmed">Address</Text>
+                <Text size="xs" c="dimmed">
+                  Address
+                </Text>
                 <Text size="sm" fw={500} className="text-gray-900">
                   {address ? (
                     <>
                       {address.addressLine1 || "Address not provided"}
-                      {address.addressLine2 ? <>, {address.addressLine2}</> : null}
+                      {address.addressLine2 ? (
+                        <>, {address.addressLine2}</>
+                      ) : null}
                       <br />
                       {address.city}, {address.state}
                       <br />
@@ -298,7 +328,9 @@ function AdminPartnerDetails() {
               </div>
               {partner?.topics && partner.topics.length > 0 && (
                 <div>
-                  <Text size="xs" c="dimmed" className="mb-1">Teaching Topics</Text>
+                  <Text size="xs" c="dimmed" className="mb-1">
+                    Teaching Topics
+                  </Text>
                   <div className="flex flex-wrap gap-2">
                     {partner.topics.map((topic, idx) => (
                       <Badge key={idx} variant="light" color="blue" size="sm">
@@ -322,8 +354,8 @@ function AdminPartnerDetails() {
                     partner?.payoutEligibility === "approved"
                       ? "green"
                       : partner?.payoutEligibility === "failed"
-                      ? "red"
-                      : "yellow"
+                        ? "red"
+                        : "yellow"
                   }
                   variant="light"
                   size="md"
@@ -332,17 +364,17 @@ function AdminPartnerDetails() {
                   {partner?.payoutEligibility === "approved"
                     ? "Eligible for Payouts"
                     : partner?.payoutEligibility === "no-data"
-                    ? "No Account Data"
-                    : partner?.payoutEligibility === "failed"
-                    ? "Verification Failed"
-                    : "Pending"}
+                      ? "No Account Data"
+                      : partner?.payoutEligibility === "failed"
+                        ? "Verification Failed"
+                        : "Pending"}
                 </Badge>
               </div>
               {/*
-                * What a person needs in order to make the transfer by hand.
-                * This replaced the Razorpay contact/fund-account ids, which
-                * are no longer created and were never payable information.
-                */}
+               * What a person needs in order to make the transfer by hand.
+               * This replaced the Razorpay contact/fund-account ids, which
+               * are no longer created and were never payable information.
+               */}
               {partner?.account?.upiId ? (
                 <div>
                   <Text size="xs" c="dimmed">
@@ -376,7 +408,11 @@ function AdminPartnerDetails() {
                     <Text size="xs" c="dimmed">
                       Account Number
                     </Text>
-                    <Text size="xs" fw={500} className="text-gray-900 font-mono">
+                    <Text
+                      size="xs"
+                      fw={500}
+                      className="text-gray-900 font-mono"
+                    >
                       {partner.account.bankAccountNumber}
                     </Text>
                   </div>
@@ -384,7 +420,11 @@ function AdminPartnerDetails() {
                     <Text size="xs" c="dimmed">
                       IFSC
                     </Text>
-                    <Text size="xs" fw={500} className="text-gray-900 font-mono">
+                    <Text
+                      size="xs"
+                      fw={500}
+                      className="text-gray-900 font-mono"
+                    >
                       {partner.account.bankIfsc || "N/A"}
                     </Text>
                   </div>

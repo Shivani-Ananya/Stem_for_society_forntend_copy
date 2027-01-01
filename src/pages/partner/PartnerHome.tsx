@@ -1,10 +1,13 @@
-import { Paper, Skeleton, Text } from "@mantine/core";
+import { Button, Skeleton, Text } from "@mantine/core";
+import { Link } from "react-router-dom";
+import { PageFrame } from "../../components/dashboard/PageFrame";
 import {
   BookOpen,
   CheckCircle2,
   Clock,
   Hourglass,
   LucideIcon,
+  PlusCircle,
   Users,
   XCircle,
 } from "lucide-react";
@@ -12,7 +15,6 @@ import PartnerErrorHandler from "../../components/PartnerErrorHandler";
 import PayoutStatusBanner from "../../components/PayoutStatusBanner";
 import { countByApprovalStatus } from "../../lib/approvalStatus";
 import { usePartner, usePartnerHomeData } from "../../lib/hooks";
-import { cn } from "../../lib/utils";
 import { usePartnerTrainings } from "../../lib/partnerTrainings";
 
 type StatCard = {
@@ -23,53 +25,39 @@ type StatCard = {
   description: string;
 };
 
+/** One quiet tone per figure; colour only marks the status figures. */
 const colorClasses = {
-  blue: "bg-blue-50 text-blue-600",
-  purple: "bg-purple-50 text-purple-600",
-  green: "bg-green-50 text-green-600",
-  orange: "bg-orange-50 text-orange-600",
-  yellow: "bg-yellow-50 text-yellow-600",
-  red: "bg-red-50 text-red-600",
+  blue: "text-deep",
+  purple: "text-deep",
+  green: "text-green-700",
+  orange: "text-orange-700",
+  yellow: "text-gold-deep",
+  red: "text-red-700",
 };
 
 function StatCards({ stats }: { stats: StatCard[] }) {
   return (
     <>
-      {stats.map((stat, index) => {
+      {stats.map((stat) => {
         const Icon = stat.icon;
         return (
-          <Paper
+          <div
             key={stat.label}
-            p="lg"
-            withBorder
-            className={cn(
-              "rounded-xl transition-all duration-300 hover:shadow-lg hover:scale-[1.02] cursor-default",
-              "animate-in slide-in-from-bottom-4 duration-500"
-            )}
-            style={{ animationDelay: `${150 + index * 100}ms` }}
+            className="rounded-card border border-gray-200 bg-white p-4 sm:p-5"
           >
-            <div className="flex items-center justify-between">
-              <div className="space-y-2 flex-1">
-                <Text size="sm" c="dimmed" className="uppercase tracking-wide font-medium">
-                  {stat.label}
-                </Text>
-                <Text size="32px" fw={700} className="text-gray-900 leading-none">
-                  {stat.value.toLocaleString()}
-                </Text>
-                <Text size="xs" c="dimmed">
-                  {stat.description}
-                </Text>
-              </div>
-              <div
-                className={cn(
-                  "p-4 rounded-xl transition-transform duration-300 hover:scale-110",
-                  colorClasses[stat.color]
-                )}
-              >
-                <Icon size={28} strokeWidth={2} />
-              </div>
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <Icon
+                size={16}
+                className={colorClasses[stat.color]}
+                aria-hidden
+              />
+              {stat.label}
             </div>
-          </Paper>
+            <p className="mt-2 text-3xl font-bold leading-none text-ink tabular-nums">
+              {stat.value.toLocaleString()}
+            </p>
+            <p className="mt-2 text-xs text-gray-500">{stat.description}</p>
+          </div>
         );
       })}
     </>
@@ -130,84 +118,101 @@ export default function PartnerHome() {
     },
   ];
 
-  return (
-    <div className="w-full max-w-7xl mx-auto p-3 sm:p-6 space-y-6 animate-in fade-in duration-500">
-      {!isApproved ? (
-        <div className="min-h-[600px] flex flex-col items-center justify-center space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <Paper
-            p="xl"
-            withBorder
-            className="rounded-xl max-w-2xl w-full bg-gradient-to-br from-yellow-50 to-amber-50 border-amber-200"
-          >
-            <div className="flex flex-col items-center text-center space-y-6">
-              <div className="relative animate-in zoom-in duration-500 delay-200">
+  if (!isApproved) {
+    return (
+      <PageFrame title="Dashboard">
+        <div className="flex min-h-[60vh] items-center justify-center">
+          <div className="w-full max-w-2xl rounded-card border border-amber-200 bg-amber-50 p-6 sm:p-8">
+            <div className="flex flex-col items-center space-y-6 text-center">
+              <div className="relative">
                 <img
                   src="/Waiting-rafiki.png"
-                  className="w-80 h-80 object-contain"
+                  className="h-64 w-64 object-contain sm:h-80 sm:w-80"
                   alt="Waiting for approval"
                 />
-                <div className="absolute top-0 right-0 animate-pulse">
-                  <Clock className="text-amber-500" size={32} />
+                <div className="absolute right-0 top-0">
+                  <Clock className="text-amber-500" size={32} aria-hidden />
                 </div>
               </div>
-              <div className="space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300">
-                <Text size="xl" fw={600} className="text-amber-600">
+              <div className="space-y-2">
+                <Text size="xl" fw={600} className="text-amber-700">
                   Account Pending Approval
                 </Text>
-                <Text size="sm" className="text-amber-800 max-w-md">
-                  Our team is reviewing your application. You'll receive a notification once your account is activated. Thank you for your patience!
+                <Text size="sm" className="max-w-md text-amber-900">
+                  Our team is reviewing your application. You'll receive a
+                  notification once your account is activated. Thank you for
+                  your patience!
                 </Text>
               </div>
             </div>
-          </Paper>
+          </div>
         </div>
+      </PageFrame>
+    );
+  }
+
+  return (
+    <PageFrame
+      title={`Welcome back, ${user?.user.firstName ?? ""}!`}
+      description="Here's an overview of your partner dashboard"
+      actions={
+        <Button
+          component={Link}
+          to="/partner/create"
+          radius="md"
+          leftSection={<PlusCircle size={16} aria-hidden />}
+        >
+          Create a course
+        </Button>
+      }
+    >
+      {/* Payout status first: it is the one thing that can need action. */}
+      {isLoading || !data ? (
+        <Skeleton width="100%" height={88} radius="md" />
       ) : (
-        <>
-          {/* Welcome Section */}
-          <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl shadow-lg p-8 text-white animate-in slide-in-from-top-4 duration-500">
-            <Text size="xl" fw={600} className="mb-2">
-              Welcome back, {user?.user.firstName}!
-            </Text>
-            <Text size="sm" className="opacity-90">
-              Here's an overview of your partner dashboard
-            </Text>
-          </div>
-
-          {/* Stats Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-in fade-in duration-500 delay-100">
-            {isLoading ? (
-              <>
-                <Skeleton height={140} radius="xl" />
-                <Skeleton height={140} radius="xl" />
-              </>
-            ) : (
-              <StatCards stats={stats} />
-            )}
-          </div>
-
-          {/* Course Approval Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-in fade-in duration-500 delay-200">
-            {trainingsLoading ? (
-              <>
-                <Skeleton height={140} radius="xl" />
-                <Skeleton height={140} radius="xl" />
-                <Skeleton height={140} radius="xl" />
-              </>
-            ) : (
-              <StatCards stats={approvalStats} />
-            )}
-          </div>
-
-          {/* Payout Status */}
-          <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300">
-            {isLoading || !data ? (
-              <Skeleton width="100%" height={100} radius="xl" />
-            ) : (
-              <PayoutStatusBanner status={data.payoutEligibility} />
-            )}
-          </div>
-        </>
+        <PayoutStatusBanner status={data.payoutEligibility} />
       )}
-    </div>
+
+      <section aria-labelledby="partner-totals" className="space-y-3">
+        <h2 id="partner-totals" className="text-lg font-semibold text-ink">
+          Your totals
+        </h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {isLoading ? (
+            <>
+              <Skeleton height={112} radius="md" />
+              <Skeleton height={112} radius="md" />
+            </>
+          ) : (
+            <StatCards stats={stats} />
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="partner-reviews" className="space-y-3">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="partner-reviews" className="text-lg font-semibold text-ink">
+            Course reviews
+          </h2>
+          <Link
+            to="/partner/trainings"
+            className="rounded-sm text-sm font-medium text-deep hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-deep"
+          >
+            See your courses
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {trainingsLoading ? (
+            <>
+              <Skeleton height={112} radius="md" />
+              <Skeleton height={112} radius="md" />
+              <Skeleton height={112} radius="md" />
+            </>
+          ) : (
+            <StatCards stats={approvalStats} />
+          )}
+        </div>
+      </section>
+    </PageFrame>
   );
 }

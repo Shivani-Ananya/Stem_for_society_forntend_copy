@@ -12,6 +12,7 @@ import { api } from "../../lib/api";
 import { GenericError, GenericResponse } from "../../lib/types";
 import { formatDate, mutationErrorHandler } from "../../lib/utils";
 import { AdminTrainingDetails } from "./AdminTrainingSpotlight";
+import DeleteButton from "../../components/admin/DeleteButton";
 
 export type AdminStudentDetailsType = {
   id: string;
@@ -77,8 +78,21 @@ function AdminStudentDetails() {
       </div>
 
       <div className="bg-white rounded-xl shadow-sm p-3 sm:p-6 md:p-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Student Details</h1>
-        
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h1 className="text-3xl font-bold text-gray-900">Student Details</h1>
+          {student && student.enrolments.length === 0 && (
+            <DeleteButton
+              kind="students"
+              id={student.id}
+              name={`${student.firstName} ${student.lastName ?? ""}`.trim()}
+              noun="student"
+              variant="button"
+              consequence="Their sign-in goes too."
+              onDeleted={() => navigate("/admin/students", { replace: true })}
+            />
+          )}
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div className="bg-gray-50 rounded-lg p-4">
             <Text size="xs" c="dimmed" className="uppercase tracking-wide mb-1">

@@ -11,6 +11,15 @@ import Loading from "../../components/Loading";
 import Errorbox from "../../components/Errorbox";
 import ApprovalBadge from "../../components/ApprovalBadge";
 import { Badge, Button, Input, Select, Text } from "@mantine/core";
+import DeleteButton from "../../components/admin/DeleteButton";
+import ExportButton from "../../components/admin/ExportButton";
+import {
+  ListCount,
+  PageFrame,
+  Panel,
+  Toolbar,
+} from "../../components/dashboard/PageFrame";
+import { LIST_TABLE_CLASSES } from "../../components/dashboard/shared";
 import { Calendar1, CalendarCheckIcon, Search } from "lucide-react";
 import {
   APPROVAL_STATUSES,
@@ -233,14 +242,14 @@ export default function AdminTrainings() {
         matchesProgramme(training) &&
         (!statusFilter || getApprovalStatus(training) === statusFilter) &&
         (training.title.toLowerCase().includes(search?.toLowerCase() || "") ||
-        training.instructor.firstName
-          .toLowerCase()
-          .includes(search?.toLowerCase() || "") ||
-        (training.instructor.lastName &&
-          training.instructor.lastName
+          training.instructor.firstName
             .toLowerCase()
-            .includes(search?.toLowerCase() || "")) ||
-        training.enrolments?.length.toString().includes(search || "")),
+            .includes(search?.toLowerCase() || "") ||
+          (training.instructor.lastName &&
+            training.instructor.lastName
+              .toLowerCase()
+              .includes(search?.toLowerCase() || "")) ||
+          training.enrolments?.length.toString().includes(search || "")),
     );
   }, [data, search, skillFilter, levelFilter, statusFilter]);
 
@@ -258,82 +267,80 @@ export default function AdminTrainings() {
   }
 
   return (
-    <div className="w-full max-w-7xl mx-auto p-3 sm:p-6 space-y-6">
-      <div className="bg-white rounded-xl shadow-sm p-3 sm:p-6">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-1">Trainings</h1>
-            <Text size="sm" c="dimmed" className="text-gray-500">
-              Manage and review training courses
-            </Text>
-          </div>
-          <Input
-            leftSection={<Search size={18} />}
-            radius="md"
-            placeholder="Search trainings..."
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full sm:w-80"
-            classNames={{
-              input: "h-10",
-            }}
-          />
-        </div>
-        <div className="flex flex-col sm:flex-row gap-3 mb-6">
-          <Select
-            label="Programme"
-            placeholder="All programmes"
-            data={PROGRAMME_FILTER_OPTIONS}
-            value={skillFilter}
-            onChange={filters.setSkill}
-            clearable
-            radius="md"
-            className="w-full sm:w-56"
-          />
-          {skillFilter === "Finishing School" && (
+    <PageFrame
+      title="Trainings"
+      description="Every course partners have sent in. Open one to approve or reject it. Only courses nobody has joined can be deleted."
+      actions={<ExportButton dataset="trainings" />}
+    >
+      {!data ? (
+        <Errorbox message="Cannot get data due to some unknown error" />
+      ) : (
+        <Panel bodyClassName="p-0">
+          <Toolbar>
+            <Input.Wrapper label="Search" className="w-full sm:w-64">
+              <Input
+                leftSection={<Search size={18} aria-hidden />}
+                radius="md"
+                placeholder="Course or instructor"
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </Input.Wrapper>
             <Select
-              label="Level"
-              placeholder="All levels"
-              data={FINISHING_SCHOOL_LEVEL_OPTIONS}
-              value={levelFilter}
-              onChange={filters.setLevel}
+              label="Programme"
+              placeholder="All programmes"
+              data={PROGRAMME_FILTER_OPTIONS}
+              value={skillFilter}
+              onChange={filters.setSkill}
               clearable
               radius="md"
-              className="w-full sm:w-56"
+              className="w-full sm:w-52"
             />
-          )}
-          <Select
-            label="Status"
-            placeholder="All statuses"
-            data={STATUS_FILTER_OPTIONS}
-            value={statusFilter}
-            onChange={filters.setStatus}
-            clearable
-            radius="md"
-            className="w-full sm:w-44"
-          />
-        </div>
-        {!data ? (
-          <Errorbox message="Cannot get data due to some unknown error" />
-        ) : (
-          <div className="overflow-x-auto rounded-lg border border-gray-200">
+            {skillFilter === "Finishing School" && (
+              <Select
+                label="Level"
+                placeholder="All levels"
+                data={FINISHING_SCHOOL_LEVEL_OPTIONS}
+                value={levelFilter}
+                onChange={filters.setLevel}
+                clearable
+                radius="md"
+                className="w-full sm:w-52"
+              />
+            )}
+            <Select
+              label="Status"
+              placeholder="All statuses"
+              data={STATUS_FILTER_OPTIONS}
+              value={statusFilter}
+              onChange={filters.setStatus}
+              clearable
+              radius="md"
+              className="w-full sm:w-40"
+            />
+            <ListCount
+              shown={filteredTrainings.length}
+              total={data.data.length}
+              noun="courses"
+            />
+          </Toolbar>
+          <div className="overflow-x-auto">
             <Table
               headers={[
-                { render: "S.No", className: "w-[6%] text-left pl-4" },
-                { render: "Course Name", className: "text-left" },
+                { render: "#", className: "w-12 text-left pl-5" },
+                { render: "Course", className: "text-left" },
                 { render: "Instructor", className: "text-left" },
                 { render: "Programme", className: "text-left" },
-                { render: "Enrolments", className: "text-center" },
-                { render: "Schedule", className: "text-left" },
+                { render: "Students", className: "text-center" },
+                { render: "Dates", className: "text-left" },
                 { render: "Status", className: "text-center" },
-                { render: "Actions", className: "w-[12%] text-center" },
+                { render: "Actions", className: "w-36 text-right pr-5" },
               ]}
               classNames={{
-                root: "bg-white",
-                header: "bg-gray-50",
-                body: "divide-y divide-gray-100",
-                row: "hover:bg-gray-50 transition-colors",
+                ...LIST_TABLE_CLASSES,
+                // Eight columns: give them room and scroll sideways if needed.
+                root: `${LIST_TABLE_CLASSES.root} min-w-[68rem]`,
               }}
               emptyMessage={
                 data.data.length === 0
@@ -344,22 +351,23 @@ export default function AdminTrainings() {
                 id: r.id,
                 cells: [
                   {
-                    render: (
-                      <span className="text-gray-600 font-medium">{i + 1}</span>
-                    ),
-                    className: "text-left pl-4",
+                    render: <span className="text-gray-500">{i + 1}</span>,
+                    className: "text-left pl-5",
                   },
                   {
                     render: (
-                      <span className="font-medium text-gray-900 line-clamp-2">
+                      <Link
+                        to={`/admin/trainings/${r.id}`}
+                        className="line-clamp-2 rounded-sm font-medium text-ink hover:text-deep hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-deep"
+                      >
                         {r.title}
-                      </span>
+                      </Link>
                     ),
                     className: "text-left max-w-xs",
                   },
                   {
                     render: (
-                      <span className="text-gray-700 text-sm">
+                      <span className="text-gray-700">
                         {r.instructor.firstName +
                           " " +
                           (r.instructor.lastName ?? "")}
@@ -373,22 +381,26 @@ export default function AdminTrainings() {
                   },
                   {
                     render: (
-                      <Badge variant="light" color="blue" size="sm">
+                      <span className="font-semibold text-ink">
                         {r.enrolments?.length ?? 0}
-                      </Badge>
+                      </span>
                     ),
                     className: "text-center",
                   },
                   {
                     render: (
                       <div className="flex flex-col gap-1 text-sm">
-                        <div className="flex items-center gap-1 text-gray-700">
-                          <Calendar1 size={14} />
-                          <span>{formatDate(r.startDate)}</span>
+                        <div className="flex items-center gap-1.5 text-gray-700">
+                          <Calendar1 size={14} aria-hidden />
+                          <span className="whitespace-nowrap">
+                            {formatDate(r.startDate)}
+                          </span>
                         </div>
-                        <div className="flex items-center gap-1 text-gray-600">
-                          <CalendarCheckIcon size={14} />
-                          <span>{formatDate(r.endDate)}</span>
+                        <div className="flex items-center gap-1.5 text-gray-600">
+                          <CalendarCheckIcon size={14} aria-hidden />
+                          <span className="whitespace-nowrap">
+                            {formatDate(r.endDate)}
+                          </span>
                         </div>
                       </div>
                     ),
@@ -400,20 +412,35 @@ export default function AdminTrainings() {
                   },
                   {
                     render: (
-                      <Link to={`/admin/trainings/${r.id}`}>
-                        <Button size="xs" variant="light" radius="md">
+                      <div className="flex items-center justify-end gap-1">
+                        <Button
+                          component={Link}
+                          to={`/admin/trainings/${r.id}`}
+                          size="xs"
+                          variant="light"
+                          radius="md"
+                        >
                           View
                         </Button>
-                      </Link>
+                        {(r.enrolments?.length ?? 0) === 0 && (
+                          <DeleteButton
+                            kind="trainings"
+                            id={r.id}
+                            name={r.title}
+                            noun="course"
+                            consequence="Its lessons and ratings go with it."
+                          />
+                        )}
+                      </div>
                     ),
-                    className: "text-center",
+                    className: "text-right pr-5",
                   },
                 ],
               }))}
             />
           </div>
-        )}
-      </div>
-    </div>
+        </Panel>
+      )}
+    </PageFrame>
   );
 }

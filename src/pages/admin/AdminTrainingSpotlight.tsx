@@ -42,6 +42,7 @@ import {
   formatDate,
   mutationErrorHandler,
 } from "../../lib/utils";
+import DeleteButton from "../../components/admin/DeleteButton";
 
 export type AddressType = {
   addressLine1: string;
@@ -396,6 +397,19 @@ export default function AdminTrainingSpotlight() {
               )}
               <ApprovalBadge record={training} size="lg" />
             </div>
+            {(training.enrolments?.length ?? 0) === 0 && (
+              <DeleteButton
+                kind="trainings"
+                id={training.id}
+                name={training.title}
+                noun="course"
+                variant="button"
+                consequence="Its lessons and ratings go with it."
+                onDeleted={() =>
+                  navigate("/admin/trainings", { replace: true })
+                }
+              />
+            )}
             {status !== "rejected" && (
               <Button
                 radius="md"
@@ -471,7 +485,11 @@ export default function AdminTrainingSpotlight() {
                 </h3>
                 <div className="space-y-3">
                   <div>
-                    <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="uppercase tracking-wide"
+                    >
                       Mode
                     </Text>
                     <Badge
@@ -480,12 +498,17 @@ export default function AdminTrainingSpotlight() {
                       size="sm"
                       className="mt-1"
                     >
-                      {training.type ?? (training.location ? "OFFLINE" : "ONLINE")}
+                      {training.type ??
+                        (training.location ? "OFFLINE" : "ONLINE")}
                     </Badge>
                   </div>
                   {training.location && (
                     <div>
-                      <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                      <Text
+                        size="xs"
+                        c="dimmed"
+                        className="uppercase tracking-wide"
+                      >
                         Location
                       </Text>
                       <Text size="sm" fw={500} className="text-gray-900">
@@ -495,7 +518,11 @@ export default function AdminTrainingSpotlight() {
                   )}
                   {training.link && (
                     <div>
-                      <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                      <Text
+                        size="xs"
+                        c="dimmed"
+                        className="uppercase tracking-wide"
+                      >
                         Meeting Link
                       </Text>
                       <Link
@@ -508,7 +535,11 @@ export default function AdminTrainingSpotlight() {
                     </div>
                   )}
                   <div>
-                    <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="uppercase tracking-wide"
+                    >
                       Cost
                     </Text>
                     <Text size="lg" fw={700} className="text-gray-900">
@@ -516,7 +547,11 @@ export default function AdminTrainingSpotlight() {
                     </Text>
                   </div>
                   <div>
-                    <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="uppercase tracking-wide"
+                    >
                       Schedule
                     </Text>
                     <Text size="sm" fw={500} className="text-gray-900">
@@ -526,7 +561,11 @@ export default function AdminTrainingSpotlight() {
                   </div>
                   {training.cut && (
                     <div>
-                      <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                      <Text
+                        size="xs"
+                        c="dimmed"
+                        className="uppercase tracking-wide"
+                      >
                         Instructor Payout
                       </Text>
                       <Text size="sm" fw={500} className="text-gray-900">
@@ -535,7 +574,11 @@ export default function AdminTrainingSpotlight() {
                     </div>
                   )}
                   <div>
-                    <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="uppercase tracking-wide"
+                    >
                       Created On
                     </Text>
                     <Text size="sm" fw={500} className="text-gray-900">
@@ -557,7 +600,11 @@ export default function AdminTrainingSpotlight() {
                 </h3>
                 <div className="space-y-3">
                   <div>
-                    <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="uppercase tracking-wide"
+                    >
                       Name
                     </Text>
                     <Text size="sm" fw={500} className="text-gray-900">
@@ -567,7 +614,11 @@ export default function AdminTrainingSpotlight() {
                     </Text>
                   </div>
                   <div>
-                    <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="uppercase tracking-wide"
+                    >
                       Institution
                     </Text>
                     <Text size="sm" fw={500} className="text-gray-900">
@@ -575,7 +626,11 @@ export default function AdminTrainingSpotlight() {
                     </Text>
                   </div>
                   <div>
-                    <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="uppercase tracking-wide"
+                    >
                       Contact
                     </Text>
                     <Text size="sm" fw={500} className="text-gray-900">
@@ -586,7 +641,11 @@ export default function AdminTrainingSpotlight() {
                     </Text>
                   </div>
                   <div>
-                    <Text size="xs" c="dimmed" className="uppercase tracking-wide">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="uppercase tracking-wide"
+                    >
                       Address
                     </Text>
                     <Text size="sm" fw={500} className="text-gray-900">
@@ -733,7 +792,9 @@ export default function AdminTrainingSpotlight() {
                     cells: [
                       {
                         render: (
-                          <span className="text-gray-600 font-medium">{i + 1}</span>
+                          <span className="text-gray-600 font-medium">
+                            {i + 1}
+                          </span>
                         ),
                         className: "text-left pl-4",
                       },
@@ -779,7 +840,10 @@ export default function AdminTrainingSpotlight() {
                           return (
                             <div className="flex flex-col gap-1">
                               <Rating value={fb.rating} size="sm" readOnly />
-                              <Text size="xs" className="text-gray-600 max-w-xs">
+                              <Text
+                                size="xs"
+                                className="text-gray-600 max-w-xs"
+                              >
                                 {fb.feedback}
                               </Text>
                             </div>
@@ -830,12 +894,7 @@ export default function AdminTrainingSpotlight() {
               </h3>
               <div className="space-y-4">
                 {training.lessons.map((l) => (
-                  <Paper
-                    p="md"
-                    withBorder
-                    className="rounded-lg"
-                    key={l.id}
-                  >
+                  <Paper p="md" withBorder className="rounded-lg" key={l.id}>
                     <div className="flex justify-between items-start mb-3">
                       <h4 className="text-lg font-semibold text-gray-900">
                         {l.title}
@@ -851,7 +910,9 @@ export default function AdminTrainingSpotlight() {
                     {l.content && (
                       <div
                         className="ql-snow mb-3 text-sm"
-                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(l.content) }}
+                        dangerouslySetInnerHTML={{
+                          __html: sanitizeHtml(l.content),
+                        }}
                       ></div>
                     )}
                     <div className="flex flex-col gap-2 text-sm">
