@@ -1,32 +1,40 @@
-name: CI
-
 on:
   push:
     branches: [master, main]
   pull_request:
 
-# Cancel superseded runs on the same branch.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   verify:
-    name: Typecheck, lint and build
+    name: Typecheck, lint, test and build
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.20.0
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --prod=false
+
+      - name: Verify project configuration
+        run: |
+          pwd
+          node -e "console.log(require('./package.json').scripts)"
+          pnpm --version
 
       - name: Typecheck
         run: pnpm exec tsc -b
@@ -37,30 +45,60 @@ jobs:
       - name: Unit tests
         run: pnpm run test
 
-      # Uses placeholder values: the build only needs the variables to exist,
-      # and real secrets must never be required to verify a pull request.
       - name: Build
         run: pnpm run build
         env:
           VITE_SUPABASE_URL: https://placeholder.supabase.co
           VITE_SUPABASE_ANON_KEY: placeholder-anon-key
 
+  opengrep:
+    name: OpenGrep SAST
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install OpenGrep
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/opengrep/opengrep/main/install.sh -o install-opengrep.sh
+          bash install-opengrep.sh -v v2.2.0
+          echo "$HOME/.opengrep/cli/latest" >> "$GITHUB_PATH"
+
+      - name: Run OpenGrep security scan
+        run: |
+          opengrep scan --config auto . --json-output opengrep-report.json
+
+      - name: Upload OpenGrep report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-opengrep-security-report
+          path: opengrep-report.json
+          if-no-files-found: warn
+          retention-days: 14
+
   audit:
     name: Dependency audit
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.20.0
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --prod=false
 
-      # Fails on high or critical advisories in production dependencies.
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level high
