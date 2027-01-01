@@ -1,3 +1,5 @@
+name: CI
+
 on:
   push:
     branches: [master, main]
@@ -66,8 +68,7 @@ jobs:
           echo "$HOME/.opengrep/cli/latest" >> "$GITHUB_PATH"
 
       - name: Run OpenGrep security scan
-        run: |
-          opengrep scan --config auto . --json-output opengrep-report.json
+        run: opengrep scan --config auto . --json-output opengrep-report.json
 
       - name: Upload OpenGrep report
         if: always()
